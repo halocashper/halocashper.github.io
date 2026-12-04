@@ -2974,3 +2974,102 @@ select:focus {
   object-fit: contain;
   display: block;
 }
+
+/* ===================================================================
+   HIGH-CONTRAST BADGES, CODE PILLS & DARK/LIGHT VISIBILITY GUARD
+   =================================================================== */
+.company-code-pill {
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: #6b21a8;
+  background: rgba(124, 45, 184, 0.12);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(124, 45, 184, 0.25);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  display: inline-block;
+}
+
+.company-code-inline {
+  font-family: monospace;
+  font-size: 0.75rem;
+  color: #6b21a8;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  margin-top: 2px;
+}
+
+[data-theme="dark"] {
+  --success: #34d399;
+  --success-subtle: rgba(52, 211, 153, 0.16);
+  --warning: #fbbf24;
+  --warning-subtle: rgba(251, 191, 36, 0.16);
+  --danger: #f87171;
+  --danger-subtle: rgba(248, 113, 113, 0.16);
+  --info: #60a5fa;
+  --info-subtle: rgba(96, 165, 250, 0.16);
+}
+
+[data-theme="dark"] .company-code-pill {
+  color: #e9d5ff !important;
+  background: rgba(168, 85, 247, 0.22) !important;
+  border: 1px solid rgba(216, 180, 254, 0.35) !important;
+}
+
+[data-theme="dark"] .company-code-inline,
+[data-theme="dark"] .user-company-code,
+[data-theme="dark"] .emp-salary {
+  color: #d8b4fe !important;
+}
+
+[data-theme="dark"] .status-tag.active,
+[data-theme="dark"] .status-tag.disbursed {
+  color: #6ee7b7 !important;
+  background: rgba(16, 185, 129, 0.22) !important;
+  border: 1px solid rgba(110, 231, 183, 0.3);
+}
+
+[data-theme="dark"] .status-tag.pending {
+  color: #fcd34d !important;
+  background: rgba(245, 158, 11, 0.22) !important;
+  border: 1px solid rgba(252, 211, 77, 0.3);
+}
+
+[data-theme="dark"] .status-tag.inactive {
+  color: #fca5a5 !important;
+  background: rgba(239, 68, 68, 0.22) !important;
+  border: 1px solid rgba(252, 165, 165, 0.3);
+}
+
+[data-theme="dark"] .stat-number,
+[data-theme="dark"] .role-name,
+[data-theme="dark"] .payroll-val,
+[data-theme="dark"] .summary-val,
+[data-theme="dark"] .modal-title-group h3,
+[data-theme="dark"] .video-card-title,
+[data-theme="dark"] .activity-title,
+[data-theme="dark"] .emp-name,
+[data-theme="dark"] .panel-title,
+[data-theme="dark"] .data-table td,
+[data-theme="dark"] .simple-table td {
+  color: #f8f7fa !important;
+}
+
+[data-theme="dark"] .data-table th,
+[data-theme="dark"] .simple-table th,
+[data-theme="dark"] .emp-sub,
+[data-theme="dark"] .user-company,
+[data-theme="dark"] .brand-subtitle {
+  color: #c7c9dc !important;
+}
+
+[data-theme="dark"] .btn-secondary {
+  color: #f8f7fa !important;
+}
+
+[data-theme="light"] .user-company-code,
+[data-theme="light"] .emp-salary {
+  color: #6b21a8 !important;
+}

@@ -70,11 +70,7 @@ function checkUserSession() {
     if (landingPage) landingPage.classList.add('view-hidden');
     if (appLayout) appLayout.classList.remove('view-hidden');
     applyUserSessionUI();
-    if (currentAuth.role === 'super_admin') {
-      navigate('companies');
-    } else {
-      navigate('overview');
-    }
+    navigate('overview');
   } else {
     if (landingPage) landingPage.classList.remove('view-hidden');
     if (appLayout) appLayout.classList.add('view-hidden');
@@ -108,18 +104,17 @@ function applyUserSessionUI() {
   const sidebarUserCompany = document.getElementById('sidebarUserCompany');
 
   if (currentAuth.role === 'super_admin') {
-    // Super Admin Cashper: HANYA ada menu Perusahaan Mitra
-    // Sembunyikan Dashboard, Karyawan, Transaksi EWA, Rekap Payroll, dan EduCash Video
-    if (navOverview) navOverview.style.display = 'none';
+    // Super Admin Cashper: Akses lengkap semua tab operasional lintas perusahaan
+    if (navOverview) navOverview.style.display = 'flex';
     if (navCompanies) navCompanies.style.display = 'flex';
-    if (navEmployees) navEmployees.style.display = 'none';
-    if (navWithdrawals) navWithdrawals.style.display = 'none';
-    if (navPayroll) navPayroll.style.display = 'none';
+    if (navEmployees) navEmployees.style.display = 'flex';
+    if (navWithdrawals) navWithdrawals.style.display = 'flex';
+    if (navPayroll) navPayroll.style.display = 'flex';
     if (navDisbursement) navDisbursement.style.display = 'none';
-    if (navEdukasi) navEdukasi.style.display = 'none';
+    if (navEdukasi) navEdukasi.style.display = 'flex';
 
-    // Sembunyikan tombol + Tambah Karyawan di topbar
-    if (btnTopbarAddEmployee) btnTopbarAddEmployee.style.display = 'none';
+    // Tampilkan tombol + Tambah Karyawan di topbar
+    if (btnTopbarAddEmployee) btnTopbarAddEmployee.style.display = 'inline-flex';
 
     if (sidebarBrandSubtitle) sidebarBrandSubtitle.textContent = 'Super Admin';
     if (sidebarUserName) sidebarUserName.textContent = 'Admin Cashper';
@@ -174,8 +169,8 @@ function toggleSidebar() {
 }
 
 function navigate(sectionId) {
-  // Batasi Super Admin agar HANYA berada di tab companies (Perusahaan Mitra)
-  if (currentAuth && currentAuth.role === 'super_admin' && sectionId !== 'companies') {
+  // Super Admin melihat Saldo EWA per perusahaan di tab Perusahaan Mitra, bukan halaman self-topup HR
+  if (currentAuth && currentAuth.role === 'super_admin' && sectionId === 'disbursement') {
     sectionId = 'companies';
   }
   // Batasi HR agar tidak bisa membuka companies
@@ -336,7 +331,7 @@ function renderEmployeesTable(list) {
 
     const companyDisplay = isCompanyAccount ? 'Cashper' : escapeHtml(emp.company || '-');
     const compCode = isCompanyAccount ? 'C-191026' : (emp.company_code || (currentAuth && currentAuth.companyCode) || '-');
-    const companyCodeBadge = `<div class="emp-sub" style="font-family: monospace; font-size: 0.73rem; color: #a78bfa; font-weight: 600; letter-spacing: 0.5px; margin-top: 2px;">
+    const companyCodeBadge = `<div class="emp-sub company-code-inline">
       <span class="material-symbols-rounded" style="font-size: 13px; vertical-align: middle;">tag</span> ${escapeHtml(compCode)}
     </div>`;
     const bankDisplay = isCompanyAccount ? 'BRI' : escapeHtml(emp.bank_name || 'BRI');
@@ -2295,7 +2290,7 @@ async function handleLoginAdmin(e) {
     applyUserSessionUI();
     showToast('Selamat datang di Portal Super Admin Cashper!', 'success');
 
-    navigate('companies');
+    navigate('overview');
     loadCompanies();
 
   } catch (err) {
@@ -2420,7 +2415,7 @@ function renderCompaniesTable(list) {
     return `
       <tr>
         <td>
-          <span style="font-family:monospace; font-weight:700; color:var(--primary); background:var(--primary-subtle); padding:4px 9px; border-radius:6px; border:1px solid var(--border-subtle); letter-spacing:0.5px; white-space:nowrap; display:inline-block;">
+          <span class="company-code-pill">
             ${escapeHtml(c.company_code)}
           </span>
         </td>
