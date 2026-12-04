@@ -2943,3 +2943,20 @@ select:focus {
   font-size: 20px;
   color: #ffffff;
 }
+
+/* Cashper Brand Logo Image Avatar (Navbar, Footer, Dashboard Sidebar) */
+.landing-brand-avatar:has(img),
+.brand-avatar:has(img) {
+  background: #ffffff !important;
+  padding: 5px;
+  overflow: hidden;
+  box-shadow: var(--neu-out-sm) !important;
+}
+
+.landing-brand-avatar img,
+.brand-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}

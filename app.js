@@ -259,7 +259,7 @@ async function loadEmployees() {
         full_name: e.full_name,
         email: e.email || '-',
         company: e.company || 'Cashper',
-        company_code: e.company_code || 'C-191026',
+        company_code: e.company_code || '',
         role_id: e.role_id,
         role_name: e.roles?.name || (e.role_id === 1 ? 'Staff Operasional' : e.role_id === 2 ? 'Supervisor' : 'Manager'),
         base_salary: e.roles?.base_salary || (e.role_id === 1 ? 4000000 : e.role_id === 2 ? 7000000 : 12000000),
@@ -333,7 +333,7 @@ function renderEmployeesTable(list) {
     const companyBadge = isCompanyAccount ? '<span style="font-size:10px; background:#29153f; color:#bf5ae8; padding:2px 6px; border-radius:4px; display:inline-block; margin-top:2px;">Akun HR Perusahaan</span>' : '';
 
     const companyDisplay = isCompanyAccount ? 'Cashper' : escapeHtml(emp.company || '-');
-    const compCode = isCompanyAccount ? 'C-191026' : (emp.company_code || 'C-191026');
+    const compCode = isCompanyAccount ? 'C-191026' : (emp.company_code || (currentAuth && currentAuth.companyCode) || '-');
     const companyCodeBadge = `<div class="emp-sub" style="font-family: monospace; font-size: 0.73rem; color: #a78bfa; font-weight: 600; letter-spacing: 0.5px; margin-top: 2px;">
       <span class="material-symbols-rounded" style="font-size: 13px; vertical-align: middle;">tag</span> ${escapeHtml(compCode)}
     </div>`;
