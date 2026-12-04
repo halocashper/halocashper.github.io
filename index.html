@@ -8,49 +8,40 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261204g">
+  <link rel="stylesheet" href="style.css?v=20261204h">
   <!-- Supabase JS Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
   <!-- ================================================================= -->
-  <!-- 1. LANDING PAGE CASHPER (https://halocashper.github.io/) -->
+  <!-- 1. LANDING PAGE CASHPER (Clean Neumorphism — Zero Clutter)        -->
   <!-- ================================================================= -->
   <div id="landingPage">
-    <!-- Landing Navigation -->
     <header class="landing-nav">
       <a href="#" class="landing-nav-brand">
         <div class="landing-brand-avatar">C</div>
-        <div>
-          <span class="landing-brand-name">Cashper</span>
-          <span class="landing-brand-badge">EWA Fintech</span>
-        </div>
+        <span class="landing-brand-name">Cashper</span>
       </a>
 
       <nav class="landing-nav-links">
-        <a href="#solusi">Solusi EWA</a>
-        <a href="#keunggulan">Keunggulan</a>
-        <a href="#kalkulator">Kalkulator ROI</a>
         <a href="#carakerja">Cara Kerja</a>
+        <a href="#keunggulan">Fitur</a>
         <a href="#faq">FAQ</a>
       </nav>
 
       <div class="landing-nav-actions">
-        <!-- Toggle Light / Dark Neumorphism -->
         <button class="btn-theme-toggle" onclick="toggleWebTheme()" title="Ganti Mode Terang / Gelap" aria-label="Ganti Tema">
           <span class="material-symbols-rounded theme-toggle-icon">dark_mode</span>
         </button>
 
-        <!-- Button Login Khusus Admin Cashper -->
         <button class="btn-admin-access" onclick="openLoginAdminModal()">
           <span class="material-symbols-rounded" style="font-size:18px;">admin_panel_settings</span>
-          <span>Admin Cashper</span>
+          <span>Admin</span>
         </button>
 
-        <!-- Button Login HR Perusahaan -->
         <button class="btn-hr-access" onclick="openLoginHrModal()">
           <span class="material-symbols-rounded" style="font-size:18px;">business</span>
-          <span>Akses HR</span>
+          <span>Portal HR</span>
         </button>
       </div>
     </header>
@@ -58,261 +49,180 @@
     <!-- Hero Section -->
     <section class="landing-hero" id="solusi">
       <div>
-        <div class="hero-pill">
-          <span class="material-symbols-rounded" style="font-size:16px;">verified</span>
-          <span>Earned Wage Access (EWA) Terpercaya Indonesia</span>
-        </div>
-
         <h1 class="hero-title">
-          Tingkatkan Kesejahteraan Finansial Karyawan <span>Tanpa Bebani Arus Kas</span>
+          Akses gaji berjalan, langsung ke <span>rekening BRI</span>.
         </h1>
 
         <p class="hero-desc">
-          Beri kebebasan bagi karyawan untuk mencairkan sebagian upah berjalan kapan saja secara aman dan instan. Bunga 0%, Tanpa Hutang/Pinjol, dengan subsidi perusahaan hanya <strong>Rp 1.250 / transaksi</strong>.
+          Karyawan dapat mencairkan sebagian gaji yang sudah dihasilkan kapan saja tanpa bunga. HR mengelola saldo deposit EWA dan pemotongan payroll dari satu dashboard.
         </p>
 
         <div class="hero-actions">
-          <button class="btn-hr-access" style="padding:12px 28px; font-size:1rem;" onclick="openLoginHrModal()">
-            <span class="material-symbols-rounded">login</span>
-            <span>Akses Portal HR</span>
+          <button class="btn-hr-access" style="padding:13px 26px; font-size:0.95rem;" onclick="openLoginHrModal()">
+            <span class="material-symbols-rounded" style="font-size:19px;">login</span>
+            <span>Masuk Portal HR</span>
           </button>
-          <a href="#kalkulator" class="btn-admin-access" style="padding:12px 24px; font-size:1rem; text-decoration:none;">
-            <span class="material-symbols-rounded">calculate</span>
-            <span>Hitung Simulasi ROI</span>
+          <a href="#carakerja" class="btn-admin-access" style="padding:13px 22px; font-size:0.95rem; text-decoration:none;">
+            <span>Lihat Cara Kerja</span>
           </a>
         </div>
 
-        <div class="hero-stats-strip">
-          <div class="hero-stat-item">
-            <h4>0%</h4>
-            <p>Bunga Pinjaman</p>
+        <div class="lp-metrics-row">
+          <div class="lp-metric">
+            <strong>0%</strong>
+            <span>Bunga karyawan</span>
           </div>
-          <div class="hero-stat-item">
-            <h4>100%</h4>
-            <p>Bebas Beban Kas</p>
+          <div class="lp-metric">
+            <strong>Maks 40%</strong>
+            <span>Limit upah berjalan</span>
           </div>
-          <div class="hero-stat-item">
-            <h4>Rp 1.250</h4>
-            <p>Subsidi Flat / Tx</p>
-          </div>
-          <div class="hero-stat-item">
-            <h4>Tgl 28</h4>
-            <p>Cut-off Otomatis</p>
+          <div class="lp-metric">
+            <strong>3× / bln</strong>
+            <span>Batas penarikan</span>
           </div>
         </div>
       </div>
 
-      <!-- Hero Card Preview (Fintech Showcase) -->
+      <!-- Clean Neumorphic Preview Card -->
       <div>
-        <div class="hero-card-preview">
-          <div class="hero-card-header">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <div class="landing-brand-avatar" style="width:34px;height:34px;font-size:1rem;">C</div>
-              <div>
-                <div style="font-weight:700;font-size:0.95rem;color:var(--text-main);">Cashper Mobile App</div>
-                <div style="font-size:0.75rem;color:var(--text-muted);">Akses Upah Harian Karyawan</div>
-              </div>
-            </div>
-            <span class="badge badge-success">Terverifikasi BRI</span>
-          </div>
-
-          <div class="hero-balance-box">
-            <div class="hero-balance-label">Estimasi Upah Berjalan Terkumpul</div>
-            <div class="hero-balance-value">Rp 1.850.000</div>
-            <div style="font-size:0.76rem;color:var(--text-muted);margin-top:4px;">Dari total estimasi gaji bulanan Rp 4.000.000 (15 Hari Kerja)</div>
-          </div>
-
-          <div style="background:rgba(124,45,184,0.12);border:1px solid rgba(124,45,184,0.25);border-radius:var(--radius-md);padding:14px;display:flex;justify-content:space-between;align-items:center;">
+        <div class="lp-preview-card">
+          <div class="lp-preview-top">
+            <div class="lp-preview-avatar">S</div>
             <div>
-              <div style="font-size:0.82rem;font-weight:600;color:var(--text-main);">Akses Tarik Dana Instan (EWA)</div>
-              <div style="font-size:0.75rem;color:var(--text-muted);">Pencairan langsung ke rekening BRI karyawan</div>
+              <div class="lp-preview-sub">Halo, Surya</div>
+              <div class="lp-preview-title">Limit EWA tersedia</div>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="openLoginHrModal()" style="font-size:0.8rem;">Coba Demo</button>
           </div>
 
-          <div class="hero-card-badge-row">
-            <span class="hero-badge-tag"><span class="material-symbols-rounded" style="font-size:14px;color:#10b981;vertical-align:middle;">check_circle</span> Tanpa Bunga</span>
-            <span class="hero-badge-tag"><span class="material-symbols-rounded" style="font-size:14px;color:#10b981;vertical-align:middle;">check_circle</span> Multi-Perusahaan</span>
-            <span class="hero-badge-tag"><span class="material-symbols-rounded" style="font-size:14px;color:#10b981;vertical-align:middle;">check_circle</span> Edukasi EduCash</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Keunggulan Section -->
-    <section class="landing-section" id="keunggulan">
-      <div class="section-badge">Solusi Menyeluruh</div>
-      <h2 class="section-heading">Mengapa Perusahaan Memilih Cashper?</h2>
-      <p class="section-subheading">Platform EWA terintegrasi yang dirancang khusus untuk meningkatkan produktivitas tenaga kerja Indonesia tanpa beban administratif.</p>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon">
-            <span class="material-symbols-rounded" style="font-size:26px;">account_balance</span>
-          </div>
-          <div class="feature-title">Kas Perusahaan 100% Aman</div>
-          <div class="feature-desc">Cashper mendanai penarikan EWA terlebih dahulu. Arus kas operasional perusahaan Anda tetap utuh sampai tanggal penggajian tiba.</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <span class="material-symbols-rounded" style="font-size:26px;">savings</span>
-          </div>
-          <div class="feature-title">Subsidi Ringan Rp 1.250 / tx</div>
-          <div class="feature-desc">Perusahaan hanya menanggung biaya subsidi flat Rp 1.250 per transaksi. Transparan, tercatat rapi per bulan, dan bebas biaya tersembunyi.</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <span class="material-symbols-rounded" style="font-size:26px;">domain</span>
-          </div>
-          <div class="feature-title">ID Perusahaan Terisolasi</div>
-          <div class="feature-desc">Setiap perusahaan mitra memiliki ID unik tersendiri. HR hanya melihat data perusahaannya, dan karyawan login sesuai tempat kerjanya.</div>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon">
-            <span class="material-symbols-rounded" style="font-size:26px;">play_circle</span>
-          </div>
-          <div class="feature-title">EduCash & Caspy AI</div>
-          <div class="feature-desc">Karyawan dibekali video literasi finansial bergaya YouTube serta asisten finansial AI 24/7 untuk perencanaan anggaran yang bijak.</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Kalkulator Interaktif ROI -->
-    <section class="landing-section" id="kalkulator">
-      <div class="section-badge">Simulasi Interaktif</div>
-      <h2 class="section-heading">Kalkulator Penghematan & Manfaat EWA</h2>
-      <p class="section-subheading">Ketahui seberapa besar penghematan biaya pergantian karyawan (turnover) serta estimasi biaya subsidi perusahaan Anda.</p>
-
-      <div class="calc-container">
-        <div>
-          <div class="calc-slider-group">
-            <div class="calc-slider-header">
-              <span>Jumlah Karyawan</span>
-              <strong id="calcEmployeesLabel" class="text-purple">100 Karyawan</strong>
+          <div class="lp-preview-balance">
+            <div class="lp-preview-amount">Rp 1.850.000</div>
+            <div class="lp-preview-progress-meta">
+              <span>15 dari 22 hari kerja</span>
+              <span>Gajian Tgl 28</span>
             </div>
-            <input type="range" class="calc-slider" id="calcEmployees" min="10" max="1000" step="10" value="100" oninput="updateCalculator()">
-          </div>
-
-          <div class="calc-slider-group">
-            <div class="calc-slider-header">
-              <span>Rata-Rata Gaji Bulanan</span>
-              <strong id="calcSalaryLabel" class="text-purple">Rp 4.500.000</strong>
+            <div class="lp-preview-track">
+              <div class="lp-preview-fill"></div>
             </div>
-            <input type="range" class="calc-slider" id="calcSalary" min="2500000" max="15000000" step="500000" value="4500000" oninput="updateCalculator()">
           </div>
 
-          <p style="font-size:0.85rem;color:var(--text-muted);line-height:1.5;">
-            *Asumsi rata-rata pemakaian EWA 1,5x per karyawan/bulan. EWA terbukti menekan angka turnover karyawan sebesar 20-30% menurut studi industri.
-          </p>
-        </div>
-
-        <div class="calc-result-box">
-          <div style="font-size:0.85rem;color:var(--text-muted);">Proyeksi Penghematan Turnover Tahunan</div>
-          <div class="calc-metric-val" id="calcSavingsResult">Rp 54.000.000</div>
-
-          <div style="border-top:1px solid var(--border-subtle);padding-top:16px;margin-top:14px;display:flex;justify-content:space-between;text-align:left;">
+          <div class="lp-preview-foot">
             <div>
-              <div style="font-size:0.75rem;color:var(--text-muted);">Biaya Subsidi Perusahaan/Bulan</div>
-              <div style="font-size:1.05rem;font-weight:700;color:var(--text-main);" id="calcSubsidyResult">Rp 187.500</div>
+              <div class="lp-preview-sub">Rekening tujuan</div>
+              <div class="lp-preview-title">BRI •••• 8503</div>
             </div>
-            <div style="text-align:right;">
-              <div style="font-size:0.75rem;color:var(--text-muted);">ROI Finansial</div>
-              <div style="font-size:1.05rem;font-weight:700;color:#10b981;">24x Lipat</div>
-            </div>
+            <button class="btn btn-primary btn-sm" onclick="openLoginHrModal()">Portal HR</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cara Kerja -->
+    <!-- Cara Kerja (3 Kolom Seimbang) -->
     <section class="landing-section" id="carakerja">
-      <div class="section-badge">Implementasi Mudah</div>
-      <h2 class="section-heading">3 Langkah Cepat Bermitra dengan Cashper</h2>
-      <p class="section-subheading">Tanpa perlu instalasi server rumit, sistem siap digunakan hanya dalam hitungan hari.</p>
+      <div class="lp-section-head">
+        <h2 class="lp-heading">Cara kerja Cashper</h2>
+        <p class="lp-sub">Tiga tahap sederhana dari pengisian saldo hingga pemotongan gaji akhir bulan.</p>
+      </div>
 
-      <div class="steps-grid">
-        <div class="step-card">
-          <span class="step-number">01</span>
-          <div class="feature-icon" style="background:var(--primary-subtle);">
-            <span class="material-symbols-rounded">handshake</span>
-          </div>
-          <div class="feature-title">Registrasi & ID Perusahaan</div>
-          <div class="feature-desc">Admin Cashper menerbitkan ID Perusahaan unik untuk perusahaan Anda beserta kredensial akun HR.</div>
+      <div class="lp-grid-3">
+        <div class="lp-card">
+          <div class="lp-step-num">01</div>
+          <h3 class="lp-card-title">HR isi saldo deposit</h3>
+          <p class="lp-card-desc">Perusahaan mendaftarkan karyawan dan mengisi saldo deposit EWA melalui VA atau QRIS Xendit.</p>
         </div>
 
-        <div class="step-card">
-          <span class="step-number">02</span>
-          <div class="feature-icon" style="background:var(--primary-subtle);">
-            <span class="material-symbols-rounded">group_add</span>
-          </div>
-          <div class="feature-title">HR Input Data Karyawan</div>
-          <div class="feature-desc">HR mendaftarkan nama, jabatan, email, dan rekening payroll karyawan melalui Dashboard HR Web.</div>
+        <div class="lp-card">
+          <div class="lp-step-num">02</div>
+          <h3 class="lp-card-title">Karyawan tarik gaji</h3>
+          <p class="lp-card-desc">Karyawan login dengan ID Perusahaan di aplikasi Android dan menarik gaji berjalan langsung ke rekening BRI.</p>
         </div>
 
-        <div class="step-card">
-          <span class="step-number">03</span>
-          <div class="feature-icon" style="background:var(--primary-subtle);">
-            <span class="material-symbols-rounded">smartphone</span>
-          </div>
-          <div class="feature-title">Karyawan Login APK & Tarik EWA</div>
-          <div class="feature-desc">Karyawan memasukkan ID Perusahaan di aplikasi Android Cashper dan dapat langsung mencairkan upah berjalannya.</div>
+        <div class="lp-card">
+          <div class="lp-step-num">03</div>
+          <h3 class="lp-card-title">Rekap otomatis di payroll</h3>
+          <p class="lp-card-desc">Total penarikan setiap karyawan terhitung otomatis pada menu Rekap Payroll sebelum tanggal gajian.</p>
         </div>
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- Fitur Utama (Grid 2x2 Seimbang) -->
+    <section class="landing-section" id="keunggulan">
+      <div class="lp-section-head">
+        <h2 class="lp-heading">Dirancang untuk HR &amp; karyawan</h2>
+        <p class="lp-sub">Fokus pada pencairan yang cepat, pencatatan rapi, dan data perusahaan yang terpisah.</p>
+      </div>
+
+      <div class="lp-grid-2">
+        <div class="lp-card">
+          <div class="lp-icon-box"><span class="material-symbols-rounded">account_balance</span></div>
+          <h3 class="lp-card-title">Pencairan otomatis ke BRI</h3>
+          <p class="lp-card-desc">Setiap pengajuan EWA langsung diproses ke rekening BRI karyawan melalui Xendit Payouts tanpa input transfer manual.</p>
+        </div>
+
+        <div class="lp-card">
+          <div class="lp-icon-box"><span class="material-symbols-rounded">domain</span></div>
+          <h3 class="lp-card-title">Data &amp; saldo terpisah per perusahaan</h3>
+          <p class="lp-card-desc">Setiap perusahaan mitra memiliki ID unik dan saldo deposit tersendiri. HR hanya mengakses data karyawan perusahaannya.</p>
+        </div>
+
+        <div class="lp-card">
+          <div class="lp-icon-box"><span class="material-symbols-rounded">receipt_long</span></div>
+          <h3 class="lp-card-title">Biaya transparan tanpa bunga</h3>
+          <p class="lp-card-desc">Karyawan menerima 100% nominal penarikan tanpa bunga atau potongan tersembunyi. Subsidi kantor flat Rp 1.250 per transaksi.</p>
+        </div>
+
+        <div class="lp-card">
+          <div class="lp-icon-box"><span class="material-symbols-rounded">play_circle</span></div>
+          <h3 class="lp-card-title">EduCash &amp; Asisten Finansial</h3>
+          <p class="lp-card-desc">Dilengkapi video edukasi keuangan dan asisten obrolan di aplikasi Android untuk membantu karyawan mengelola anggaran.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Ringkas (Grid 2x2) -->
     <section class="landing-section" id="faq">
-      <div class="section-badge">Pertanyaan Umum</div>
-      <h2 class="section-heading">Frequently Asked Questions</h2>
-      <p class="section-subheading">Jawaban atas pertanyaan umum seputar fasilitas EWA Cashper.</p>
+      <div class="lp-section-head">
+        <h2 class="lp-heading">Pertanyaan umum</h2>
+      </div>
 
-      <div class="faq-grid">
-        <div class="faq-card">
-          <div class="faq-q">Apakah Cashper adalah pinjaman online (pinjol)?</div>
-          <div class="faq-a">Bukan. Cashper adalah Earned Wage Access (EWA), yaitu fasilitas penarikan upah yang sudah menjadi hak karyawan atas hari kerja yang telah diselesaikan. Tanpa bunga dan tanpa utang.</div>
+      <div class="lp-grid-2">
+        <div class="lp-card">
+          <h3 class="lp-card-title">Apakah Cashper pinjaman online?</h3>
+          <p class="lp-card-desc">Bukan. Karyawan hanya menarik sebagian upah dari hari kerja yang sudah dijalani, tanpa bunga dan tanpa cicilan utang.</p>
         </div>
 
-        <div class="faq-card">
-          <div class="faq-q">Bagaimana jika perusahaan belum gajian saat karyawan menarik uang?</div>
-          <div class="faq-a">Cashper yang menalangi dana pencairan langsung ke rekening BRI karyawan secara real-time. Perusahaan hanya menyelesaikan rekonsiliasi saat tanggal cut-off payroll (tanggal 28).</div>
+        <div class="lp-card">
+          <h3 class="lp-card-title">Dari mana sumber dana pencairan?</h3>
+          <p class="lp-card-desc">Dana berasal dari saldo deposit EWA masing-masing perusahaan yang diisi HR via Xendit, lalu dipotong otomatis saat penarikan.</p>
         </div>
 
-        <div class="faq-card">
-          <div class="faq-q">Berapa biaya yang dibebankan kepada perusahaan?</div>
-          <div class="faq-a">Perusahaan hanya memberikan subsidi flat sebesar Rp 1.250 per transaksi yang dilakukan karyawan. Tidak ada biaya berlangganan bulanan yang memberatkan.</div>
+        <div class="lp-card">
+          <h3 class="lp-card-title">Berapa minimal dan maksimal penarikan?</h3>
+          <p class="lp-card-desc">Minimal Rp 100.000 dengan kelipatan Rp 50.000, hingga maksimal 40% dari gaji pokok dan 3 kali penarikan per bulan.</p>
         </div>
 
-        <div class="faq-card">
-          <div class="faq-q">Bagaimana dengan privasi data antar perusahaan?</div>
-          <div class="faq-a">Sistem multi-tenant Cashper memisahkan database dan akses setiap perusahaan secara ketat berdasarkan ID Perusahaan. HR perusahaan lain tidak dapat melihat data Anda.</div>
+        <div class="lp-card">
+          <h3 class="lp-card-title">Bank apa saja yang didukung?</h3>
+          <p class="lp-card-desc">Seluruh pencairan gaji karyawan disalurkan langsung ke rekening payroll Bank BRI.</p>
         </div>
       </div>
     </section>
 
-    <!-- Landing Footer -->
+    <!-- Minimal Single-Row Footer -->
     <footer class="landing-footer">
-      <div class="footer-content">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div class="landing-brand-avatar" style="width:32px;height:32px;font-size:0.95rem;">C</div>
-          <div>
-            <div style="font-weight:700;color:var(--text-main);font-size:1rem;">Cashper Indonesia</div>
-            <div style="font-size:0.75rem;color:var(--text-muted);">Platform Earned Wage Access & Financial Wellness</div>
-          </div>
+      <div class="lp-footer-inner">
+        <div class="landing-nav-brand">
+          <div class="landing-brand-avatar" style="width:30px;height:30px;font-size:0.9rem;">C</div>
+          <span class="landing-brand-name" style="font-size:0.98rem;">Cashper</span>
         </div>
 
-        <div class="footer-links">
-          <a href="#solusi">Solusi</a>
-          <a href="#keunggulan">Keunggulan</a>
-          <a href="#kalkulator">Kalkulator ROI</a>
+        <div class="lp-footer-links">
+          <a href="#carakerja">Cara Kerja</a>
+          <a href="#keunggulan">Fitur</a>
+          <a href="#faq">FAQ</a>
           <a href="mailto:halo.cashper@gmail.com">halo.cashper@gmail.com</a>
         </div>
 
-        <div style="font-size:0.8rem;color:var(--text-muted);">
-          &copy; 2026 Cashper. Hak Cipta Dilindungi Undang-Undang.
-        </div>
+        <div class="lp-footer-copy">&copy; 2026 Cashper Indonesia</div>
       </div>
     </footer>
   </div>
@@ -1614,6 +1524,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204g"></script>
+  <script src="app.js?v=20261204h"></script>
 </body>
 </html>
