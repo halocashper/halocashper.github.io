@@ -475,7 +475,7 @@ async function handleCreateEmployee(e) {
     companyCode = (company === 'Cashper' || company === 'Cashper Indonesia') ? 'C-191026' : company.toUpperCase();
   }
 
-  const bankName = document.getElementById('addBank').value;
+  const bankName = 'BRI';
   const accountNumber = document.getElementById('addAccount').value.trim();
   const payday = parseInt(document.getElementById('addPayday').value || '28', 10);
 
@@ -605,7 +605,7 @@ function openEditModalById(empId) {
   document.getElementById('editCompany').value = emp.company || 'Cashper';
   const compCodeInput = document.getElementById('editCompanyCode');
   if (compCodeInput) compCodeInput.value = emp.company_code || 'C-191026';
-  document.getElementById('editBank').value = emp.bank_name || 'BRI';
+  document.getElementById('editBank').value = 'BRI';
   document.getElementById('editAccount').value = emp.bank_account_number || '';
   document.getElementById('editPayday').value = emp.payday_day || 28;
 
@@ -622,7 +622,7 @@ async function handleUpdateEmployee(e) {
   const fullName = document.getElementById('editFullName').value.trim();
   const roleId = parseInt(document.getElementById('editRole').value, 10);
   const company = document.getElementById('editCompany').value.trim() || 'Cashper';
-  const bankName = document.getElementById('editBank').value;
+  const bankName = 'BRI';
   const accountNumber = document.getElementById('editAccount').value.trim();
   const payday = parseInt(document.getElementById('editPayday').value || '28', 10);
 
