@@ -139,7 +139,9 @@ function applyUserSessionUI() {
 
     if (sidebarBrandSubtitle) sidebarBrandSubtitle.textContent = 'HR Portal';
     if (sidebarUserName) sidebarUserName.textContent = 'HR Manager';
-    if (sidebarUserCompany) sidebarUserCompany.textContent = currentAuth.companyName + ` (${currentAuth.companyCode})`;
+    if (sidebarUserCompany) {
+      sidebarUserCompany.innerHTML = `${escapeHtml(currentAuth.companyName || '')}<span class="user-company-code">${escapeHtml(currentAuth.companyCode || '')}</span>`;
+    }
   }
 }
 
