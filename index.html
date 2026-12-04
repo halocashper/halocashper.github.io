@@ -359,6 +359,11 @@
           <span class="nav-label">Rekap Payroll</span>
         </button>
 
+        <button class="nav-item" id="navDisbursement" onclick="navigate('disbursement')">
+          <span class="material-symbols-rounded">account_balance_wallet</span>
+          <span class="nav-label">Rekening & Saldo</span>
+        </button>
+
         <button class="nav-item" id="navEdukasi" onclick="navigate('edukasi')">
           <span class="material-symbols-rounded">play_circle</span>
           <span class="nav-label">EduCash Video</span>
@@ -895,6 +900,123 @@
                 </thead>
                 <tbody id="companiesTableBody">
                   <tr><td colspan="8" class="table-empty">Memuat daftar perusahaan mitra...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 7: REKENING PERUSAHAAN & SALDO DEPOSIT EWA (Khusus HR Perusahaan) -->
+        <section id="sectionDisbursement" class="content-section">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-bottom:20px;">
+            <div class="panel-card" style="padding:20px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <span style="font-size:0.82rem; color:var(--text-muted); font-weight:500;">Saldo Deposit EWA Perusahaan</span>
+                <span class="material-symbols-rounded text-purple">account_balance_wallet</span>
+              </div>
+              <div id="hrDepositBalanceText" style="font-size:1.65rem; font-weight:700; color:#fff;">Rp 0</div>
+              <div style="font-size:0.78rem; color:var(--text-muted); margin-top:6px;">
+                Dana deposit yang digunakan Xendit Payouts saat karyawan menarik EWA.
+              </div>
+            </div>
+
+            <div class="panel-card" style="padding:20px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                <span style="font-size:0.82rem; color:var(--text-muted); font-weight:500;">Status Rekening Perusahaan</span>
+                <span class="material-symbols-rounded text-purple">verified_user</span>
+              </div>
+              <div id="hrBankStatusBadge" style="margin-bottom:8px;">
+                <span class="status-tag inactive">Belum Diatur</span>
+              </div>
+              <div id="hrBankSummaryText" style="font-size:0.82rem; color:var(--text-muted);">
+                Silakan lengkapi nomor rekening perusahaan di bawah.
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-bottom:20px;">
+            <div class="panel-header table-toolbar">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded text-purple">account_balance</span>
+                <h3 class="panel-title">Pengaturan Rekening & Pencairan Perusahaan</h3>
+              </div>
+              <div class="toolbar-actions">
+                <button class="btn btn-secondary btn-sm" onclick="loadHrDisbursement()">
+                  <span class="material-symbols-rounded">refresh</span>
+                  <span>Segarkan</span>
+                </button>
+              </div>
+            </div>
+
+            <form id="hrCompanyBankForm" onsubmit="handleSaveHrCompanyBank(event)" style="padding:20px;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Bank Perusahaan <span class="required">*</span></label>
+                  <select id="hrBankCode" required style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px 12px; color:var(--text-main); font-size:0.9rem;">
+                    <option value="">-- Pilih Bank --</option>
+                    <option value="ID_BCA">Bank BCA</option>
+                    <option value="ID_MANDIRI">Bank Mandiri</option>
+                    <option value="ID_BNI">Bank BNI</option>
+                    <option value="ID_BRI">Bank BRI</option>
+                    <option value="ID_BSI">Bank Syariah Indonesia (BSI)</option>
+                    <option value="ID_CIMB">Bank CIMB Niaga</option>
+                    <option value="ID_PERMATA">Bank Permata</option>
+                    <option value="ID_DANAMON">Bank Danamon</option>
+                    <option value="ID_BTN">Bank BTN</option>
+                    <option value="ID_JAGO">Bank Jago</option>
+                    <option value="ID_SEABANK">SeaBank</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Nomor Rekening Perusahaan <span class="required">*</span></label>
+                  <input type="text" id="hrBankAccountNumber" placeholder="Contoh: 1234567890" required>
+                  <small class="hint">Digunakan untuk verifikasi top-up deposit & refund sisa dana.</small>
+                </div>
+
+                <div class="form-group">
+                  <label>Nama Pemilik Rekening (Atas Nama PT/CV) <span class="required">*</span></label>
+                  <input type="text" id="hrBankAccountName" placeholder="Contoh: PT Cashper Indonesia" required>
+                </div>
+
+                <div class="form-group">
+                  <label>Mode Pencairan ke Karyawan (Xendit)</label>
+                  <select id="hrAutoDisburse" style="width:100%; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:10px 12px; color:var(--text-main); font-size:0.9rem;">
+                    <option value="true">Otomatis — Langsung cair via Xendit saat karyawan tarik EWA</option>
+                    <option value="false">Manual Approval HR — Menunggu persetujuan HR terlebih dahulu</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn btn-primary" id="btnSaveHrBank">
+                  <span class="material-symbols-rounded" style="font-size:18px;">save</span>
+                  <span>Simpan Rekening Perusahaan</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header table-toolbar">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded text-purple">receipt_long</span>
+                <h3 class="panel-title">Riwayat Mutasi Saldo Deposit EWA</h3>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="simple-table">
+                <thead>
+                  <tr>
+                    <th style="min-width:150px;">Waktu</th>
+                    <th style="min-width:130px;">Jenis Mutasi</th>
+                    <th style="min-width:130px;">Nominal</th>
+                    <th style="min-width:140px;">Saldo Akhir</th>
+                    <th style="min-width:220px;">Keterangan</th>
+                  </tr>
+                </thead>
+                <tbody id="hrDepositLogsBody">
+                  <tr><td colspan="5" class="table-empty">Memuat riwayat mutasi saldo...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1473,6 +1595,92 @@
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: KELOLA REKENING & TOP-UP SALDO PERUSAHAAN (Khusus Super Admin) -->
+  <div class="modal-backdrop" id="companyDisbursementModal">
+    <div class="modal-dialog" style="max-width:640px;">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="material-symbols-rounded text-purple">account_balance_wallet</span>
+          <h3 id="modalDisbTitle">Rekening & Saldo EWA Perusahaan</h3>
+        </div>
+        <button class="btn-close" onclick="closeModal('companyDisbursementModal')">
+          <span class="material-symbols-rounded">close</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <input type="hidden" id="adminDisbCompanyCode">
+
+        <!-- Ringkasan Rekening & Verifikasi -->
+        <div style="background:var(--bg-hover); border:1px solid var(--border-subtle); border-radius:var(--radius-md); padding:14px; margin-bottom:16px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+              <div style="font-size:0.78rem; color:var(--text-muted);">Rekening Perusahaan Terdaftar</div>
+              <div id="adminDisbBankInfo" style="font-weight:600; color:#fff; margin-top:3px;">Memuat...</div>
+              <div id="adminDisbBankStatus" style="margin-top:6px;"></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="btnAdminVerifyBank" onclick="handleAdminVerifyBank(true)">
+                <span class="material-symbols-rounded" style="font-size:16px;">verified</span>
+                <span>Verifikasi</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAdminUnverifyBank" onclick="handleAdminVerifyBank(false)" style="display:none;">
+                <span>Batalkan Verifikasi</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saldo & Form Top-Up -->
+        <div style="background:rgba(124,45,184,0.12); border:1px solid rgba(124,45,184,0.28); border-radius:var(--radius-md); padding:14px; margin-bottom:16px;">
+          <div style="font-size:0.78rem; color:var(--text-muted);">Saldo Deposit EWA Saat Ini</div>
+          <div id="adminDisbBalance" style="font-size:1.5rem; font-weight:700; color:#fff; margin:4px 0 12px;">Rp 0</div>
+
+          <form id="adminTopupForm" onsubmit="handleAdminTopupDeposit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Nominal Top-Up (Rp) <span class="required">*</span></label>
+                <input type="number" id="adminTopupAmount" min="10000" step="10000" placeholder="Contoh: 10000000" required>
+              </div>
+              <div class="form-group">
+                <label>Catatan Top-Up</label>
+                <input type="text" id="adminTopupNote" placeholder="Contoh: Transfer BCA tgl 4 Des">
+              </div>
+            </div>
+            <div style="margin-top:10px; display:flex; justify-content:flex-end;">
+              <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitAdminTopup">
+                <span class="material-symbols-rounded" style="font-size:16px;">add_card</span>
+                <span>Tambah Saldo Deposit</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Riwayat Mutasi Singkat -->
+        <div style="font-size:0.84rem; font-weight:600; color:#fff; margin-bottom:8px;">Mutasi Saldo Terakhir</div>
+        <div class="table-responsive" style="max-height:200px; overflow-y:auto;">
+          <table class="simple-table">
+            <thead>
+              <tr>
+                <th>Waktu</th>
+                <th>Jenis</th>
+                <th>Nominal</th>
+                <th>Saldo Akhir</th>
+              </tr>
+            </thead>
+            <tbody id="adminDisbLogsBody">
+              <tr><td colspan="4" class="table-empty">Memuat mutasi...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('companyDisbursementModal')">Tutup</button>
+      </div>
     </div>
   </div>
 
