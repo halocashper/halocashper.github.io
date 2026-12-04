@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261204f">
   <!-- Supabase JS Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -36,6 +36,11 @@
       </nav>
 
       <div class="landing-nav-actions">
+        <!-- Toggle Light / Dark Neumorphism -->
+        <button class="btn-theme-toggle" onclick="toggleWebTheme()" title="Ganti Mode Terang / Gelap" aria-label="Ganti Tema">
+          <span class="material-symbols-rounded theme-toggle-icon">dark_mode</span>
+        </button>
+
         <!-- Button Login Khusus Admin Cashper -->
         <button class="btn-admin-access" onclick="openLoginAdminModal()">
           <span class="material-symbols-rounded" style="font-size:18px;">admin_panel_settings</span>
@@ -399,6 +404,9 @@
           <h1 class="page-title" id="pageTitle">Dashboard Ringkasan</h1>
         </div>
         <div class="topbar-right">
+          <button class="btn-theme-toggle" onclick="toggleWebTheme()" title="Ganti Mode Terang / Gelap" aria-label="Ganti Tema">
+            <span class="material-symbols-rounded theme-toggle-icon">dark_mode</span>
+          </button>
           <button class="btn btn-primary" id="btnTopbarAddEmployee" onclick="openAddEmployeeModal()">
             <span class="material-symbols-rounded">person_add</span>
             <span>+ Tambah Karyawan</span>
@@ -1606,6 +1614,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204e"></script>
+  <script src="app.js?v=20261204f"></script>
 </body>
 </html>

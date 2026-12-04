@@ -1808,3 +1808,514 @@ body {
 }
 
 
+
+
+/* ===================================================================
+   CASHPER NEUMORPHISM DESIGN SYSTEM (Light & Dark Mode + Layout Polish)
+   Selaras dengan aplikasi Android Cashper (Purple #6A1B9A)
+   =================================================================== */
+
+:root,
+[data-theme="light"] {
+  --bg-app: #eef0f6;
+  --bg-sidebar: #eef0f6;
+  --bg-topbar: #eef0f6;
+  --bg-card: #f1f3f9;
+  --bg-card-hover: #f5f7fc;
+  --bg-hover: #e8ebf4;
+  --bg-input: #e5e8f1;
+  --bg-modal-backdrop: rgba(24, 25, 36, 0.45);
+
+  --border-subtle: rgba(205, 209, 224, 0.6);
+  --border-focus: #6a1b9a;
+
+  --primary: #6a1b9a;
+  --primary-hover: #7b22b3;
+  --primary-active: #571580;
+  --primary-subtle: rgba(106, 27, 154, 0.10);
+
+  --text-main: #1d1b2a;
+  --text-muted: #6e6d82;
+  --text-disabled: #9b9ab0;
+
+  --neu-shadow-raised: 7px 7px 15px #cdd1e0, -7px -7px 15px #ffffff;
+  --neu-shadow-sm: 4px 4px 9px #cdd1e0, -4px -4px 9px #ffffff;
+  --neu-shadow-inset: inset 4px 4px 8px #d2d6e4, inset -4px -4px 8px #ffffff;
+  --neu-shadow-purple: 5px 5px 12px rgba(106, 27, 154, 0.32), -4px -4px 10px #ffffff;
+  --neu-rim: 1px solid rgba(255, 255, 255, 0.75);
+}
+
+[data-theme="dark"] {
+  --bg-app: #181924;
+  --bg-sidebar: #181924;
+  --bg-topbar: #181924;
+  --bg-card: #1f2130;
+  --bg-card-hover: #25273a;
+  --bg-hover: #26283b;
+  --bg-input: #13141e;
+  --bg-modal-backdrop: rgba(8, 9, 14, 0.78);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-focus: #b388ff;
+
+  --primary: #7c2db8;
+  --primary-hover: #8f38d4;
+  --primary-active: #6a1b9a;
+  --primary-subtle: rgba(179, 136, 255, 0.14);
+
+  --text-main: #ffffff;
+  --text-muted: #b4b7cc;
+  --text-disabled: #6f7289;
+
+  --neu-shadow-raised: 6px 6px 14px #0c0d14, -5px -5px 12px #27293c;
+  --neu-shadow-sm: 4px 4px 8px #0c0d14, -3px -3px 7px #27293c;
+  --neu-shadow-inset: inset 4px 4px 8px #0d0e16, inset -3px -3px 7px #252739;
+  --neu-shadow-purple: 5px 5px 12px #0c0d14, -3px -3px 8px #27293c;
+  --neu-rim: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Global smooth transition */
+body,
+.app-layout,
+.sidebar,
+.topbar,
+.panel-card,
+.stat-card,
+.modal-dialog,
+.landing-nav,
+.hero-card-preview,
+.feature-card,
+.step-card,
+.faq-item {
+  transition: background-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+}
+
+/* Fix hardcoded white texts in Light Mode so every heading & number stays crisp */
+[data-theme="light"] .brand-title,
+[data-theme="light"] .page-title,
+[data-theme="light"] .stat-value,
+[data-theme="light"] .panel-title,
+[data-theme="light"] .hero-title,
+[data-theme="light"] .hero-balance-value,
+[data-theme="light"] .section-title,
+[data-theme="light"] .modal-header h3,
+[data-theme="light"] .emp-name,
+[data-theme="light"] .landing-brand-name,
+[data-theme="light"] .user-name,
+[data-theme="light"] #hrDepositBalanceText,
+[data-theme="light"] #adminDisbBalance,
+[data-theme="light"] .simple-table td {
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] .text-purple {
+  color: #6a1b9a !important;
+}
+
+[data-theme="dark"] .text-purple {
+  color: #c49bff !important;
+}
+
+/* Theme Toggle Button (Landing + Topbar) */
+.btn-theme-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: var(--neu-rim);
+  background: var(--bg-card);
+  color: var(--text-main);
+  box-shadow: var(--neu-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btn-theme-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.btn-theme-toggle:active {
+  box-shadow: var(--neu-shadow-inset);
+  transform: scale(0.96);
+}
+
+/* ===================================================================
+   1. LANDING PAGE NEUMORPHISM & LAYOUT POLISH
+   =================================================================== */
+#landingPage {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+}
+
+.landing-nav {
+  background: var(--bg-app) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  padding: 14px clamp(18px, 4vw, 48px) !important;
+  backdrop-filter: none !important;
+}
+
+.landing-brand-avatar {
+  background: var(--primary) !important;
+  box-shadow: var(--neu-shadow-purple);
+  border-radius: 12px !important;
+}
+
+.landing-nav-links a {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  padding: 6px 10px;
+  border-radius: 10px;
+}
+
+.landing-nav-links a:hover {
+  color: var(--primary) !important;
+  background: var(--primary-subtle);
+}
+
+[data-theme="dark"] .landing-nav-links a:hover {
+  color: #ffffff !important;
+}
+
+.btn-admin-access {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: var(--neu-rim) !important;
+  box-shadow: var(--neu-shadow-sm) !important;
+  border-radius: 12px !important;
+}
+
+.btn-hr-access {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--neu-shadow-purple) !important;
+  border-radius: 12px !important;
+}
+
+.landing-hero {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 64px clamp(18px, 4vw, 48px) 56px !important;
+  gap: 44px !important;
+  align-items: center !important;
+}
+
+.hero-pill {
+  background: var(--bg-card) !important;
+  border: var(--neu-rim) !important;
+  box-shadow: var(--neu-shadow-sm) !important;
+  color: var(--primary) !important;
+}
+
+[data-theme="dark"] .hero-pill {
+  color: #c49bff !important;
+}
+
+.hero-title span {
+  color: var(--primary) !important;
+}
+
+[data-theme="dark"] .hero-title span {
+  color: #c49bff !important;
+}
+
+.hero-card-preview,
+.feature-card,
+.step-card,
+.roi-card,
+.calculator-box,
+.faq-item {
+  background: var(--bg-card) !important;
+  border: var(--neu-rim) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  border-radius: 22px !important;
+}
+
+.hero-balance-box {
+  background: var(--bg-input) !important;
+  border: none !important;
+  box-shadow: var(--neu-shadow-inset) !important;
+  border-radius: 16px !important;
+}
+
+.hero-stat-item {
+  background: var(--bg-card);
+  border: var(--neu-rim);
+  box-shadow: var(--neu-shadow-sm);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+
+.landing-section {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 56px clamp(18px, 4vw, 48px) !important;
+}
+
+.landing-footer {
+  background: var(--bg-card) !important;
+  border-top: 1px solid var(--border-subtle) !important;
+}
+
+/* ===================================================================
+   2. DASHBOARD SIDEBAR, TOPBAR & LAYOUT POLISH (Super Admin & HR)
+   =================================================================== */
+.sidebar {
+  background: var(--bg-sidebar) !important;
+  border-right: 1px solid var(--border-subtle) !important;
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-header {
+  height: 72px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.brand-avatar {
+  background: var(--primary) !important;
+  box-shadow: var(--neu-shadow-purple);
+  border-radius: 12px !important;
+}
+
+.nav-item {
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  margin-bottom: 2px;
+}
+
+.nav-item:hover {
+  background: var(--bg-card) !important;
+  box-shadow: var(--neu-shadow-sm);
+  color: var(--text-main) !important;
+}
+
+.nav-item.active {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: var(--neu-shadow-purple) !important;
+}
+
+.user-chip {
+  background: var(--bg-card) !important;
+  border: var(--neu-rim);
+  box-shadow: var(--neu-shadow-sm);
+  border-radius: 14px !important;
+  padding: 10px 12px !important;
+}
+
+.user-avatar {
+  background: var(--bg-input) !important;
+  box-shadow: var(--neu-shadow-inset);
+  color: var(--primary) !important;
+  border-radius: 10px !important;
+}
+
+[data-theme="dark"] .user-avatar {
+  color: #c49bff !important;
+}
+
+.topbar {
+  height: 72px !important;
+  background: var(--bg-topbar) !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding: 0 28px !important;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.main-body {
+  padding: 26px 28px 40px !important;
+  max-width: 1440px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* ===================================================================
+   3. NEUMORPHIC CARDS, STATS, BUTTONS, INPUTS, TABLES & MODALS
+   =================================================================== */
+.stats-grid {
+  gap: 20px !important;
+  margin-bottom: 24px !important;
+}
+
+.stat-card {
+  background: var(--bg-card) !important;
+  border: var(--neu-rim) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  padding: 20px 22px !important;
+}
+
+.stat-card:hover {
+  transform: translateY(-2px);
+}
+
+.stat-icon {
+  border-radius: 14px !important;
+  box-shadow: var(--neu-shadow-sm);
+}
+
+.panel-card {
+  background: var(--bg-card) !important;
+  border: var(--neu-rim) !important;
+  border-radius: 22px !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+  overflow: hidden;
+}
+
+.panel-header,
+.table-toolbar {
+  padding: 18px 22px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Tactile Neumorphic Buttons */
+.btn {
+  border-radius: 12px !important;
+  font-weight: 600 !important;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  border: none !important;
+  box-shadow: var(--neu-shadow-purple) !important;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover) !important;
+}
+
+.btn-secondary {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  border: var(--neu-rim) !important;
+  box-shadow: var(--neu-shadow-sm) !important;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-card-hover) !important;
+}
+
+.btn-danger {
+  border-radius: 12px !important;
+  box-shadow: var(--neu-shadow-sm) !important;
+}
+
+/* Recessed Neumorphic Inputs & Selects */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="search"],
+textarea,
+select {
+  background: var(--bg-input) !important;
+  color: var(--text-main) !important;
+  border: 1px solid transparent !important;
+  border-radius: 13px !important;
+  box-shadow: var(--neu-shadow-inset) !important;
+  padding: 10px 14px !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--border-focus) !important;
+  outline: none !important;
+}
+
+/* Clean Table Spacing */
+.table-responsive {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.simple-table th {
+  background: var(--bg-input) !important;
+  color: var(--text-muted) !important;
+  padding: 13px 16px !important;
+  font-size: 0.74rem !important;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border-subtle) !important;
+}
+
+.simple-table td {
+  padding: 14px 16px !important;
+  border-bottom: 1px solid var(--border-subtle) !important;
+  vertical-align: middle !important;
+}
+
+.simple-table tr:hover td {
+  background: var(--bg-card-hover) !important;
+}
+
+.table-row-actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+/* Raised Neumorphic Modals */
+.modal-backdrop {
+  backdrop-filter: blur(6px);
+}
+
+.modal-dialog {
+  background: var(--bg-card) !important;
+  border: var(--neu-rim) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-subtle) !important;
+  padding: 18px 22px !important;
+}
+
+.modal-body {
+  padding: 20px 22px !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-subtle) !important;
+  padding: 16px 22px !important;
+}
+
+/* Responsive polish */
+@media (max-width: 900px) {
+  .main-body {
+    padding: 18px 14px 32px !important;
+  }
+  .topbar {
+    padding: 0 14px !important;
+  }
+  .landing-hero {
+    padding: 36px 18px 40px !important;
+    gap: 28px !important;
+  }
+}

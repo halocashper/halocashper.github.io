@@ -27,10 +27,30 @@ const STORAGE_BUCKET = 'edukasi-videos';
 
 // Initialize on page load
 document.addEventListener('DOMContentLoaded', () => {
+  initWebTheme();
   initSupabase();
   checkUserSession();
   updateCalculator();
 });
+
+function initWebTheme() {
+  const saved = localStorage.getItem('cashper_web_theme') || 'light';
+  applyWebTheme(saved);
+}
+
+function toggleWebTheme() {
+  const current = document.documentElement.getAttribute('data-theme') || 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('cashper_web_theme', next);
+  applyWebTheme(next);
+}
+
+function applyWebTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  document.querySelectorAll('.theme-toggle-icon').forEach(el => {
+    el.textContent = theme === 'dark' ? 'light_mode' : 'dark_mode';
+  });
+}
 
 // Periksa apakah ada sesi login tersimpan
 function checkUserSession() {
