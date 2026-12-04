@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261204f">
+  <link rel="stylesheet" href="style.css?v=20261204g">
   <!-- Supabase JS Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -109,7 +109,7 @@
             <div style="display:flex;align-items:center;gap:10px;">
               <div class="landing-brand-avatar" style="width:34px;height:34px;font-size:1rem;">C</div>
               <div>
-                <div style="font-weight:700;font-size:0.95rem;color:#fff;">Cashper Mobile App</div>
+                <div style="font-weight:700;font-size:0.95rem;color:var(--text-main);">Cashper Mobile App</div>
                 <div style="font-size:0.75rem;color:var(--text-muted);">Akses Upah Harian Karyawan</div>
               </div>
             </div>
@@ -124,7 +124,7 @@
 
           <div style="background:rgba(124,45,184,0.12);border:1px solid rgba(124,45,184,0.25);border-radius:var(--radius-md);padding:14px;display:flex;justify-content:space-between;align-items:center;">
             <div>
-              <div style="font-size:0.82rem;font-weight:600;color:#fff;">Akses Tarik Dana Instan (EWA)</div>
+              <div style="font-size:0.82rem;font-weight:600;color:var(--text-main);">Akses Tarik Dana Instan (EWA)</div>
               <div style="font-size:0.75rem;color:var(--text-muted);">Pencairan langsung ke rekening BRI karyawan</div>
             </div>
             <button class="btn btn-primary btn-sm" onclick="openLoginHrModal()" style="font-size:0.8rem;">Coba Demo</button>
@@ -216,7 +216,7 @@
           <div style="border-top:1px solid var(--border-subtle);padding-top:16px;margin-top:14px;display:flex;justify-content:space-between;text-align:left;">
             <div>
               <div style="font-size:0.75rem;color:var(--text-muted);">Biaya Subsidi Perusahaan/Bulan</div>
-              <div style="font-size:1.05rem;font-weight:700;color:#fff;" id="calcSubsidyResult">Rp 187.500</div>
+              <div style="font-size:1.05rem;font-weight:700;color:var(--text-main);" id="calcSubsidyResult">Rp 187.500</div>
             </div>
             <div style="text-align:right;">
               <div style="font-size:0.75rem;color:var(--text-muted);">ROI Finansial</div>
@@ -298,7 +298,7 @@
         <div style="display:flex;align-items:center;gap:12px;">
           <div class="landing-brand-avatar" style="width:32px;height:32px;font-size:0.95rem;">C</div>
           <div>
-            <div style="font-weight:700;color:#fff;font-size:1rem;">Cashper Indonesia</div>
+            <div style="font-weight:700;color:var(--text-main);font-size:1rem;">Cashper Indonesia</div>
             <div style="font-size:0.75rem;color:var(--text-muted);">Platform Earned Wage Access & Financial Wellness</div>
           </div>
         </div>
@@ -684,7 +684,7 @@
                   <span class="material-symbols-rounded" style="font-size: 22px;">person</span>
                 </div>
                 <div>
-                  <div style="font-size: 0.95rem; font-weight: 700; color: #ffffff;" id="bannerEmpName">Karyawan: -</div>
+                  <div style="font-size: 0.95rem; font-weight: 700; color: var(--text-main);" id="bannerEmpName">Karyawan: -</div>
                   <div style="font-size: 0.78rem; color: var(--text-muted);" id="bannerEmpSub">Detail riwayat transaksi EWA karyawan</div>
                 </div>
               </div>
@@ -695,7 +695,7 @@
                 </div>
                 <div style="text-align: right;">
                   <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Total Dana Dicairkan</span>
-                  <strong style="color: #ffffff; font-size: 1rem;" id="bannerEmpAmount">Rp 0</strong>
+                  <strong style="color: var(--text-main); font-size: 1rem;" id="bannerEmpAmount">Rp 0</strong>
                 </div>
                 <div style="text-align: right;">
                   <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Subsidi Perusahaan (Rp 1.250/tx)</span>
@@ -920,7 +920,7 @@
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
               <div>
                 <div style="font-size:0.82rem; color:var(--text-muted); font-weight:500;">Saldo Deposit EWA Perusahaan</div>
-                <div id="hrDepositBalanceText" style="font-size:1.85rem; font-weight:700; color:#fff; margin-top:4px;">Rp 0</div>
+                <div id="hrDepositBalanceText" style="font-size:1.85rem; font-weight:700; color:var(--text-main); margin-top:4px;">Rp 0</div>
                 <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
                   Dana deposit yang digunakan otomatis oleh Xendit Payouts saat karyawan menarik EWA.
                 </div>
@@ -1460,7 +1460,7 @@
             <div class="form-group full-width" style="margin-top:4px; padding-top:12px; border-top:1px dashed var(--border-subtle);">
               <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
                 <span class="material-symbols-rounded text-purple" style="font-size:18px;">badge</span>
-                <strong style="font-size:0.88rem; color:#fff;">Pendaftaran Akun HR Perusahaan</strong>
+                <strong style="font-size:0.88rem; color:var(--text-main);">Pendaftaran Akun HR Perusahaan</strong>
               </div>
               <p style="font-size:0.75rem; color:var(--text-muted); margin:0;">
                 Kredensial ini digunakan HR perusahaan untuk login ke dashboard operasional karyawan & EWA.
@@ -1583,14 +1583,14 @@
         <!-- Saldo Deposit EWA Perusahaan (Read-Only Monitoring) -->
         <div style="background:rgba(124,45,184,0.12); border:1px solid rgba(124,45,184,0.28); border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
           <div style="font-size:0.78rem; color:var(--text-muted);">Saldo Deposit EWA Saat Ini</div>
-          <div id="adminDisbBalance" style="font-size:1.65rem; font-weight:700; color:#fff; margin-top:4px;">Rp 0</div>
+          <div id="adminDisbBalance" style="font-size:1.65rem; font-weight:700; color:var(--text-main); margin-top:4px;">Rp 0</div>
           <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">
             Pengisian saldo dilakukan mandiri oleh HR perusahaan melalui Xendit (VA / QRIS).
           </div>
         </div>
 
         <!-- Riwayat Mutasi Singkat -->
-        <div style="font-size:0.84rem; font-weight:600; color:#fff; margin-bottom:8px;">Mutasi Saldo Terakhir</div>
+        <div style="font-size:0.84rem; font-weight:600; color:var(--text-main); margin-bottom:8px;">Mutasi Saldo Terakhir</div>
         <div class="table-responsive" style="max-height:200px; overflow-y:auto;">
           <table class="simple-table">
             <thead>
@@ -1614,6 +1614,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204f"></script>
+  <script src="app.js?v=20261204g"></script>
 </body>
 </html>

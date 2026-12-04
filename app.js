@@ -351,12 +351,12 @@ function renderEmployeesTable(list) {
           ${salaryDisplay}
         </td>
         <td>
-          <div style="font-weight: 600; color: #f1f5f9;">${companyDisplay}</div>
+          <div style="font-weight: 600; color: var(--text-main);">${companyDisplay}</div>
           ${companyCodeBadge}
         </td>
         <td>
           <div><strong>${bankDisplay}</strong></div>
-          <div class="emp-sub" style="font-family: monospace; letter-spacing: 0.5px; font-weight: 500; color: #ffffff;">${accNumber}</div>
+          <div class="emp-sub" style="font-family: monospace; letter-spacing: 0.5px; font-weight: 500; color: var(--text-main);">${accNumber}</div>
         </td>
         <td>${paydayDisplay}</td>
         <td>${statusBadge}</td>
@@ -2403,26 +2403,26 @@ function renderCompaniesTable(list) {
     `;
 
     const addressDisplay = c.address ? `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(c.address)}</div>` : '';
-    const phoneDisplay = c.phone ? `<span style="font-family:monospace; font-size:0.85rem; color:#e2e8f0;">${escapeHtml(c.phone)}</span>` : '<span style="color:var(--text-muted);">-</span>';
+    const phoneDisplay = c.phone ? `<span style="font-family:monospace; font-size:0.85rem; color:var(--text-main);">${escapeHtml(c.phone)}</span>` : '<span style="color:var(--text-muted);">-</span>';
     const emailDisplay = c.pic_email ? `<span style="font-size:0.83rem; color:var(--text-muted);">${escapeHtml(c.pic_email)}</span>` : '<span style="color:var(--text-muted);">-</span>';
-    const picDisplay = c.pic_name ? `<div style="font-weight:500; color:#f1f5f9;">${escapeHtml(c.pic_name)}</div>` : '<span style="color:var(--text-muted);">-</span>';
+    const picDisplay = c.pic_name ? `<div style="font-weight:500; color:var(--text-main);">${escapeHtml(c.pic_name)}</div>` : '<span style="color:var(--text-muted);">-</span>';
 
     return `
       <tr>
         <td>
-          <span style="font-family:monospace; font-weight:700; color:#c084fc; background:rgba(168,85,247,0.14); padding:4px 9px; border-radius:6px; border:1px solid rgba(168,85,247,0.3); letter-spacing:0.5px; white-space:nowrap; display:inline-block;">
+          <span style="font-family:monospace; font-weight:700; color:var(--primary); background:var(--primary-subtle); padding:4px 9px; border-radius:6px; border:1px solid var(--border-subtle); letter-spacing:0.5px; white-space:nowrap; display:inline-block;">
             ${escapeHtml(c.company_code)}
           </span>
         </td>
         <td>
-          <div style="font-weight:600; color:#ffffff; font-size:0.92rem;">${escapeHtml(c.name)}</div>
+          <div style="font-weight:600; color:var(--text-main); font-size:0.92rem;">${escapeHtml(c.name)}</div>
           ${addressDisplay}
         </td>
         <td>${picDisplay}</td>
         <td>${emailDisplay}</td>
         <td>${phoneDisplay}</td>
         <td>
-          <span style="display:inline-block; font-weight:600; color:#fff; background:rgba(255,255,255,0.06); padding:3px 10px; border-radius:12px; font-size:0.8rem; white-space:nowrap;">
+          <span style="display:inline-block; font-weight:600; color:var(--text-main); background:var(--bg-input); padding:3px 10px; border-radius:12px; font-size:0.8rem; white-space:nowrap;">
             ${empCount} orang
           </span>
         </td>
@@ -2801,7 +2801,7 @@ async function loadHrDisbursement() {
               <td style="white-space:nowrap;">${formatDateTime(l.created_at)}</td>
               <td>${formatDepositLogTypeBadge(l.type)}</td>
               <td style="font-weight:600; color:${color}; white-space:nowrap;">${sign} ${formatRupiah(l.amount)}</td>
-              <td style="font-weight:600; color:#fff; white-space:nowrap;">${formatRupiah(l.balance_after)}</td>
+              <td style="font-weight:600; color:var(--text-main); white-space:nowrap;">${formatRupiah(l.balance_after)}</td>
               <td style="color:var(--text-muted);">${escapeHtml(l.note || '-')}</td>
             </tr>
           `;
@@ -2855,7 +2855,7 @@ async function refreshAdminCompanyDisbursement(companyCode) {
             <td style="white-space:nowrap; font-size:0.78rem;">${formatDateTime(l.created_at)}</td>
             <td>${formatDepositLogTypeBadge(l.type)}</td>
             <td style="font-weight:600; color:${color}; white-space:nowrap;">${sign} ${formatRupiah(l.amount)}</td>
-            <td style="font-weight:600; color:#fff; white-space:nowrap;">${formatRupiah(l.balance_after)}</td>
+            <td style="font-weight:600; color:var(--text-main); white-space:nowrap;">${formatRupiah(l.balance_after)}</td>
           </tr>
         `;
       }).join('');

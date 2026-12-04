@@ -2319,3 +2319,52 @@ select:focus {
     gap: 28px !important;
   }
 }
+
+/* ===================================================================
+   LIGHT MODE COMPREHENSIVE TEXT CONTRAST FIX
+   Memastikan semua judul, angka, FAQ, kartu & tabel gelap/jelas di Light Mode
+   =================================================================== */
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] .hero-stat-item h4,
+[data-theme="light"] .feature-card h3,
+[data-theme="light"] .step-card h3,
+[data-theme="light"] .step-card h4,
+[data-theme="light"] .faq-question,
+[data-theme="light"] .faq-item summary,
+[data-theme="light"] .faq-item h4,
+[data-theme="light"] .calc-value,
+[data-theme="light"] .calc-result-val,
+[data-theme="light"] .roi-value,
+[data-theme="light"] .video-title,
+[data-theme="light"] .video-card h4,
+[data-theme="light"] .landing-footer h4,
+[data-theme="light"] .landing-footer a,
+[data-theme="light"] .toast,
+[data-theme="light"] .simple-table code,
+[data-theme="light"] .simple-table strong,
+[data-theme="light"] .simple-table td div,
+[data-theme="light"] .form-group label {
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] .simple-table code {
+  background: var(--bg-input) !important;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+[data-theme="light"] .btn-primary,
+[data-theme="light"] .btn-primary *,
+[data-theme="light"] .btn-hr-access,
+[data-theme="light"] .btn-hr-access *,
+[data-theme="light"] .btn-danger,
+[data-theme="light"] .btn-danger *,
+[data-theme="light"] .nav-item.active,
+[data-theme="light"] .nav-item.active *,
+[data-theme="light"] .brand-avatar,
+[data-theme="light"] .landing-brand-avatar {
+  color: #ffffff !important;
+}
