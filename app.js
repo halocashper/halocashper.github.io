@@ -2993,3 +2993,59 @@ async function handleAdminTopupDeposit(e) {
     if (btn) btn.disabled = false;
   }
 }
+
+// --- HR: Top-Up Otomatis via Xendit Invoice (VA / QRIS) ---
+function setHrTopupAmount(val) {
+  const input = document.getElementById('hrXenditTopupAmount');
+  if (input) input.value = val;
+}
+
+async function handleHrXenditTopup(e) {
+  e.preventDefault();
+  if (!currentAuth || !currentAuth.companyCode) return;
+
+  const amount = parseInt(document.getElementById('hrXenditTopupAmount').value, 10);
+  if (isNaN(amount) || amount < 10000) {
+    showToast('Nominal top-up minimal Rp 10.000.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btnHrXenditTopup');
+  const originalHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<span>Membuat Invoice Xendit...</span>';
+  }
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/xendit-create-topup-invoice`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'apikey': DEFAULT_CONFIG.anonKey,
+        'Authorization': `Bearer ${DEFAULT_CONFIG.anonKey}`
+      },
+      body: JSON.stringify({
+        company_code: currentAuth.companyCode,
+        amount: amount,
+        redirect_url: window.location.href
+      })
+    });
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.success || !data.invoice_url) {
+      throw new Error(data.error || 'Gagal membuat invoice Xendit.');
+    }
+
+    showToast('Invoice Xendit berhasil dibuat! Membuka halaman pembayaran...', 'success');
+    window.open(data.invoice_url, '_blank', 'noopener');
+    document.getElementById('hrXenditTopupAmount').value = '';
+  } catch (err) {
+    showToast('Gagal membuat invoice: ' + err.message, 'error');
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = originalHtml;
+    }
+  }
+}
