@@ -2619,3 +2619,47 @@ select:focus {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===================================================================
+   DASHBOARD LIGHT MODE FULL VISIBILITY GUARD
+   Memastikan 100% teks di semua tab Dashboard terlihat jelas di Light Mode
+   =================================================================== */
+[data-theme="light"] .stat-number,
+[data-theme="light"] .role-name,
+[data-theme="light"] .payroll-val,
+[data-theme="light"] .summary-val,
+[data-theme="light"] .modal-title-group h3,
+[data-theme="light"] .video-card-title,
+[data-theme="light"] .activity-title,
+[data-theme="light"] .emp-name,
+[data-theme="light"] .emp-sub,
+[data-theme="light"] .btn-admin-access:hover,
+[data-theme="light"] .landing-nav-links a:hover,
+[data-theme="light"] .panel-card strong,
+[data-theme="light"] .panel-card b,
+[data-theme="light"] .modal-body strong,
+[data-theme="light"] .modal-body p {
+  color: var(--text-main) !important;
+}
+
+[data-theme="light"] .toast {
+  background: var(--bg-card) !important;
+  color: var(--text-main) !important;
+  box-shadow: var(--neu-shadow-raised) !important;
+}
+
+[data-theme="light"] .status-tag.active,
+[data-theme="light"] .status-tag.disbursed {
+  color: #047857 !important;
+  background: rgba(16, 185, 129, 0.14) !important;
+}
+
+[data-theme="light"] .status-tag.pending {
+  color: #b45309 !important;
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+
+[data-theme="light"] .status-tag.inactive {
+  color: #b91c1c !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+}

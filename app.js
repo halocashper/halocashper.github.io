@@ -78,6 +78,14 @@ function checkUserSession() {
   } else {
     if (landingPage) landingPage.classList.remove('view-hidden');
     if (appLayout) appLayout.classList.add('view-hidden');
+
+    // Jika diakses lewat /admin (?admin=1 atau #admin), langsung buka modal Login Super Admin
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('admin') === '1' || window.location.hash === '#admin') {
+      if (typeof openLoginAdminModal === 'function') {
+        openLoginAdminModal();
+      }
+    }
   }
 }
 
@@ -1174,7 +1182,7 @@ function renderWithdrawalsTable(list) {
       ? `<span style="font-size: 0.76rem; color: var(--text-muted);">Selesai</span>`
       : isFailed
         ? `<span style="font-size: 0.76rem; color: #f87171;">Dana Dikembalikan</span>`
-        : `<span style="font-size: 0.76rem; color: #fbbf24;">Otomatis via Xendit</span>`;
+        : `<span style="font-size: 0.76rem; color: #d97706;">Diproses Otomatis</span>`;
 
     return `
       <tr>
@@ -2888,7 +2896,7 @@ async function handleHrXenditTopup(e) {
   const originalHtml = btn ? btn.innerHTML : '';
   if (btn) {
     btn.disabled = true;
-    btn.innerHTML = '<span>Membuat Invoice Xendit...</span>';
+    btn.innerHTML = '<span>Membuat Pembayaran...</span>';
   }
 
   try {
@@ -2908,10 +2916,10 @@ async function handleHrXenditTopup(e) {
 
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.success || !data.invoice_url) {
-      throw new Error(data.error || 'Gagal membuat invoice Xendit.');
+      throw new Error(data.error || 'Gagal membuat halaman pembayaran.');
     }
 
-    showToast('Invoice Xendit berhasil dibuat! Membuka halaman pembayaran...', 'success');
+    showToast('Halaman pembayaran berhasil dibuat! Membuka...', 'success');
     window.open(data.invoice_url, '_blank', 'noopener');
     document.getElementById('hrXenditTopupAmount').value = '';
   } catch (err) {

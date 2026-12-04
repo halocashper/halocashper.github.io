@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261204h">
+  <link rel="stylesheet" href="style.css?v=20261204i">
   <!-- Supabase JS Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -34,14 +34,9 @@
           <span class="material-symbols-rounded theme-toggle-icon">dark_mode</span>
         </button>
 
-        <button class="btn-admin-access" onclick="openLoginAdminModal()">
-          <span class="material-symbols-rounded" style="font-size:18px;">admin_panel_settings</span>
-          <span>Admin</span>
-        </button>
-
         <button class="btn-hr-access" onclick="openLoginHrModal()">
-          <span class="material-symbols-rounded" style="font-size:18px;">business</span>
-          <span>Portal HR</span>
+          <span class="material-symbols-rounded" style="font-size:18px;">login</span>
+          <span>Login</span>
         </button>
       </div>
     </header>
@@ -54,13 +49,13 @@
         </h1>
 
         <p class="hero-desc">
-          Karyawan dapat mencairkan sebagian gaji yang sudah dihasilkan kapan saja tanpa bunga. HR mengelola saldo deposit EWA dan pemotongan payroll dari satu dashboard.
+          Cashper memudahkan karyawan mencairkan sebagian gaji sesuai hari kerja yang telah dijalani secara transparan, langsung masuk ke rekening BRI tanpa menunggu tanggal gajian.
         </p>
 
         <div class="hero-actions">
-          <button class="btn-hr-access" style="padding:13px 26px; font-size:0.95rem;" onclick="openLoginHrModal()">
+          <button class="btn-hr-access" style="padding:13px 28px; font-size:0.95rem;" onclick="openLoginHrModal()">
             <span class="material-symbols-rounded" style="font-size:19px;">login</span>
-            <span>Masuk Portal HR</span>
+            <span>Login</span>
           </button>
           <a href="#carakerja" class="btn-admin-access" style="padding:13px 22px; font-size:0.95rem; text-decoration:none;">
             <span>Lihat Cara Kerja</span>
@@ -69,12 +64,12 @@
 
         <div class="lp-metrics-row">
           <div class="lp-metric">
-            <strong>0%</strong>
-            <span>Bunga karyawan</span>
+            <strong>Rp 100 rb</strong>
+            <span>Minimal penarikan</span>
           </div>
           <div class="lp-metric">
             <strong>Maks 40%</strong>
-            <span>Limit upah berjalan</span>
+            <span>Limit gaji pokok</span>
           </div>
           <div class="lp-metric">
             <strong>3× / bln</strong>
@@ -110,36 +105,39 @@
               <div class="lp-preview-sub">Rekening tujuan</div>
               <div class="lp-preview-title">BRI •••• 8503</div>
             </div>
-            <button class="btn btn-primary btn-sm" onclick="openLoginHrModal()">Portal HR</button>
+            <div style="text-align:right;">
+              <div class="lp-preview-sub">Potongan karyawan</div>
+              <div class="lp-preview-title">Rp 0</div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cara Kerja (3 Kolom Seimbang) -->
+    <!-- Cara Kerja (3 Kolom Seimbang, Umum) -->
     <section class="landing-section" id="carakerja">
       <div class="lp-section-head">
         <h2 class="lp-heading">Cara kerja Cashper</h2>
-        <p class="lp-sub">Tiga tahap sederhana dari pengisian saldo hingga pemotongan gaji akhir bulan.</p>
+        <p class="lp-sub">Tiga langkah sederhana agar karyawan dapat mengakses gaji berjalan dengan nyaman.</p>
       </div>
 
       <div class="lp-grid-3">
         <div class="lp-card">
           <div class="lp-step-num">01</div>
-          <h3 class="lp-card-title">HR isi saldo deposit</h3>
-          <p class="lp-card-desc">Perusahaan mendaftarkan karyawan dan mengisi saldo deposit EWA melalui VA atau QRIS Xendit.</p>
+          <h3 class="lp-card-title">Perusahaan terdaftar</h3>
+          <p class="lp-card-desc">Perusahaan bermitra dengan Cashper, mendaftarkan karyawan aktif, dan menyiapkan saldo deposit EWA.</p>
         </div>
 
         <div class="lp-card">
           <div class="lp-step-num">02</div>
-          <h3 class="lp-card-title">Karyawan tarik gaji</h3>
-          <p class="lp-card-desc">Karyawan login dengan ID Perusahaan di aplikasi Android dan menarik gaji berjalan langsung ke rekening BRI.</p>
+          <h3 class="lp-card-title">Karyawan tarik gaji berjalan</h3>
+          <p class="lp-card-desc">Karyawan masuk ke aplikasi Android Cashper menggunakan ID Perusahaan lalu mencairkan upah berjalan ke rekening BRI.</p>
         </div>
 
         <div class="lp-card">
           <div class="lp-step-num">03</div>
-          <h3 class="lp-card-title">Rekap otomatis di payroll</h3>
-          <p class="lp-card-desc">Total penarikan setiap karyawan terhitung otomatis pada menu Rekap Payroll sebelum tanggal gajian.</p>
+          <h3 class="lp-card-title">Penyesuaian otomatis saat gajian</h3>
+          <p class="lp-card-desc">Total penarikan karyawan tercatat otomatis dan disesuaikan langsung dengan gaji bulanan pada tanggal gajian.</p>
         </div>
       </div>
     </section>
@@ -147,33 +145,33 @@
     <!-- Fitur Utama (Grid 2x2 Seimbang) -->
     <section class="landing-section" id="keunggulan">
       <div class="lp-section-head">
-        <h2 class="lp-heading">Dirancang untuk HR &amp; karyawan</h2>
-        <p class="lp-sub">Fokus pada pencairan yang cepat, pencatatan rapi, dan data perusahaan yang terpisah.</p>
+        <h2 class="lp-heading">Fitur utama Cashper</h2>
+        <p class="lp-sub">Dirancang untuk pencairan upah yang cepat, pencatatan rapi, dan pengelolaan keuangan karyawan.</p>
       </div>
 
       <div class="lp-grid-2">
         <div class="lp-card">
           <div class="lp-icon-box"><span class="material-symbols-rounded">account_balance</span></div>
           <h3 class="lp-card-title">Pencairan otomatis ke BRI</h3>
-          <p class="lp-card-desc">Setiap pengajuan EWA langsung diproses ke rekening BRI karyawan melalui Xendit Payouts tanpa input transfer manual.</p>
+          <p class="lp-card-desc">Setiap pengajuan penarikan gaji berjalan diproses otomatis langsung menuju rekening Bank BRI karyawan.</p>
         </div>
 
         <div class="lp-card">
           <div class="lp-icon-box"><span class="material-symbols-rounded">domain</span></div>
           <h3 class="lp-card-title">Data &amp; saldo terpisah per perusahaan</h3>
-          <p class="lp-card-desc">Setiap perusahaan mitra memiliki ID unik dan saldo deposit tersendiri. HR hanya mengakses data karyawan perusahaannya.</p>
+          <p class="lp-card-desc">Setiap perusahaan mitra memiliki ID unik dan saldo deposit tersendiri sehingga data karyawan tetap aman dan terisolasi.</p>
         </div>
 
         <div class="lp-card">
           <div class="lp-icon-box"><span class="material-symbols-rounded">receipt_long</span></div>
-          <h3 class="lp-card-title">Biaya transparan tanpa bunga</h3>
-          <p class="lp-card-desc">Karyawan menerima 100% nominal penarikan tanpa bunga atau potongan tersembunyi. Subsidi kantor flat Rp 1.250 per transaksi.</p>
+          <h3 class="lp-card-title">Biaya transparan</h3>
+          <p class="lp-card-desc">Karyawan menerima 100% nominal penarikan tanpa potongan tersembunyi, dengan subsidi perusahaan flat Rp 1.250 per transaksi.</p>
         </div>
 
         <div class="lp-card">
           <div class="lp-icon-box"><span class="material-symbols-rounded">play_circle</span></div>
           <h3 class="lp-card-title">EduCash &amp; Asisten Finansial</h3>
-          <p class="lp-card-desc">Dilengkapi video edukasi keuangan dan asisten obrolan di aplikasi Android untuk membantu karyawan mengelola anggaran.</p>
+          <p class="lp-card-desc">Dilengkapi video edukasi keuangan dan asisten obrolan di aplikasi Android untuk membantu karyawan merencanakan anggaran.</p>
         </div>
       </div>
     </section>
@@ -186,13 +184,13 @@
 
       <div class="lp-grid-2">
         <div class="lp-card">
-          <h3 class="lp-card-title">Apakah Cashper pinjaman online?</h3>
-          <p class="lp-card-desc">Bukan. Karyawan hanya menarik sebagian upah dari hari kerja yang sudah dijalani, tanpa bunga dan tanpa cicilan utang.</p>
+          <h3 class="lp-card-title">Apa itu Cashper?</h3>
+          <p class="lp-card-desc">Cashper adalah layanan akses gaji berjalan (Earned Wage Access) bagi karyawan terdaftar untuk menarik sebagian upah dari hari kerja yang telah dijalani.</p>
         </div>
 
         <div class="lp-card">
           <h3 class="lp-card-title">Dari mana sumber dana pencairan?</h3>
-          <p class="lp-card-desc">Dana berasal dari saldo deposit EWA masing-masing perusahaan yang diisi HR via Xendit, lalu dipotong otomatis saat penarikan.</p>
+          <p class="lp-card-desc">Dana berasal dari saldo deposit EWA milik masing-masing perusahaan yang terpotong otomatis setiap kali karyawan melakukan penarikan.</p>
         </div>
 
         <div class="lp-card">
@@ -832,7 +830,7 @@
                 <div style="font-size:0.82rem; color:var(--text-muted); font-weight:500;">Saldo Deposit EWA Perusahaan</div>
                 <div id="hrDepositBalanceText" style="font-size:1.85rem; font-weight:700; color:var(--text-main); margin-top:4px;">Rp 0</div>
                 <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">
-                  Dana deposit yang digunakan otomatis oleh Xendit Payouts saat karyawan menarik EWA.
+                  Dana deposit yang digunakan otomatis saat karyawan menarik EWA.
                 </div>
               </div>
               <button class="btn btn-secondary btn-sm" onclick="loadHrDisbursement()">
@@ -842,12 +840,12 @@
             </div>
           </div>
 
-          <!-- TOP-UP OTOMATIS VIA XENDIT (VA / QRIS / E-WALLET) -->
+          <!-- TOP-UP OTOMATIS (VA / QRIS) -->
           <div class="panel-card" style="margin-bottom:20px; border:1px solid rgba(168,85,247,0.32);">
             <div class="panel-header table-toolbar">
               <div class="panel-title-group">
                 <span class="material-symbols-rounded text-purple">bolt</span>
-                <h3 class="panel-title">Top-Up Otomatis via Xendit (VA / QRIS)</h3>
+                <h3 class="panel-title">Top-Up Saldo Otomatis (VA / QRIS)</h3>
               </div>
               <span class="status-tag active" style="font-size:0.72rem;">Saldo Masuk Otomatis</span>
             </div>
@@ -863,11 +861,11 @@
                 <div class="form-group" style="flex:1; min-width:220px; margin-bottom:0;">
                   <label>Nominal Top-Up Saldo EWA (Rp) <span class="required">*</span></label>
                   <input type="number" id="hrXenditTopupAmount" min="10000" step="10000" placeholder="Contoh: 5000000" required>
-                  <small class="hint">Setelah bayar melalui halaman Xendit (VA/QRIS), saldo deposit perusahaan otomatis bertambah.</small>
+                  <small class="hint">Setelah pembayaran selesai melalui VA atau QRIS, saldo deposit perusahaan otomatis bertambah.</small>
                 </div>
                 <button type="submit" class="btn btn-primary" id="btnHrXenditTopup" style="height:42px;">
                   <span class="material-symbols-rounded" style="font-size:18px;">payments</span>
-                  <span>Bayar via Xendit</span>
+                  <span>Bayar Sekarang</span>
                 </button>
               </div>
             </form>
@@ -1495,7 +1493,7 @@
           <div style="font-size:0.78rem; color:var(--text-muted);">Saldo Deposit EWA Saat Ini</div>
           <div id="adminDisbBalance" style="font-size:1.65rem; font-weight:700; color:var(--text-main); margin-top:4px;">Rp 0</div>
           <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">
-            Pengisian saldo dilakukan mandiri oleh HR perusahaan melalui Xendit (VA / QRIS).
+            Pengisian saldo dilakukan mandiri melalui pembayaran otomatis (VA / QRIS).
           </div>
         </div>
 
@@ -1524,6 +1522,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204h"></script>
+  <script src="app.js?v=20261204i"></script>
 </body>
 </html>
