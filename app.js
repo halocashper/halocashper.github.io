@@ -1146,15 +1146,15 @@ function renderWithdrawalsTable(list) {
 
   tbody.innerHTML = list.map(w => {
     const isSuccess = w.status === 'success' || w.status === 'disbursed' || w.status === 'completed';
-    const statusClass = isSuccess ? 'disbursed' : 'pending';
-    const statusLabel = isSuccess ? 'Tersalurkan' : 'Diproses';
+    const isFailed = w.status === 'failed';
+    const statusClass = isSuccess ? 'disbursed' : (isFailed ? 'inactive' : 'pending');
+    const statusLabel = isSuccess ? 'Tersalurkan' : (isFailed ? 'Gagal' : 'Diproses');
 
     const actionCell = isSuccess
       ? `<span style="font-size: 0.76rem; color: var(--text-muted);">Selesai</span>`
-      : `<button class="btn btn-primary btn-sm" onclick="markWithdrawalSuccess('${w.id}')" title="Selesaikan transaksi ini">
-           <span class="material-symbols-rounded" style="font-size: 15px;">check_circle</span>
-           <span>Selesaikan</span>
-         </button>`;
+      : isFailed
+        ? `<span style="font-size: 0.76rem; color: #f87171;">Dana Dikembalikan</span>`
+        : `<span style="font-size: 0.76rem; color: #fbbf24;">Otomatis via Xendit</span>`;
 
     return `
       <tr>
