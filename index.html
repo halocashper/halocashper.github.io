@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="style.css?v=20261204m">
+  <link rel="stylesheet" href="style.css?v=20261204n">
   <!-- Supabase JS Client CDN -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -296,15 +296,26 @@
       </div>
 
       <nav class="sidebar-nav">
-        <button class="nav-item active" id="navOverview" onclick="navigate('overview')">
-          <span class="material-symbols-rounded">dashboard</span>
-          <span class="nav-label">Dashboard</span>
+        <!-- Khusus Super Admin: 4 Tab Platform B2B -->
+        <button class="nav-item" id="navAdminOverview" onclick="navigate('adminOverview')" style="display:none;">
+          <span class="material-symbols-rounded">monitoring</span>
+          <span class="nav-label">Ringkasan Platform</span>
         </button>
 
-        <!-- Khusus Super Admin: Manajemen Perusahaan Mitra -->
         <button class="nav-item" id="navCompanies" onclick="navigate('companies')" style="display:none;">
           <span class="material-symbols-rounded">corporate_fare</span>
           <span class="nav-label">Perusahaan Mitra</span>
+        </button>
+
+        <button class="nav-item" id="navAdminBalances" onclick="navigate('adminBalances')" style="display:none;">
+          <span class="material-symbols-rounded">account_balance_wallet</span>
+          <span class="nav-label">Saldo &amp; Deposit</span>
+        </button>
+
+        <!-- Khusus HR Perusahaan: 5 Tab Operasional Perusahaan -->
+        <button class="nav-item active" id="navOverview" onclick="navigate('overview')">
+          <span class="material-symbols-rounded">dashboard</span>
+          <span class="nav-label">Dashboard</span>
         </button>
 
         <button class="nav-item" id="navEmployees" onclick="navigate('employees')">
@@ -327,7 +338,8 @@
           <span class="nav-label">Saldo EWA</span>
         </button>
 
-        <button class="nav-item" id="navEdukasi" onclick="navigate('edukasi')">
+        <!-- Konten Platform: Khusus Super Admin -->
+        <button class="nav-item" id="navEdukasi" onclick="navigate('edukasi')" style="display:none;">
           <span class="material-symbols-rounded">play_circle</span>
           <span class="nav-label">EduCash Video</span>
         </button>
@@ -829,6 +841,90 @@
           </div>
         </section>
 
+        <!-- SECTION 6A: RINGKASAN PLATFORM (Khusus Super Admin Cashper) -->
+        <section id="sectionAdminOverview" class="content-section">
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon purple">
+                <span class="material-symbols-rounded">corporate_fare</span>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Perusahaan Mitra</span>
+                <h2 class="stat-number" id="adminStatCompanies">-</h2>
+                <span class="stat-sub" id="adminStatCompaniesSub">Memuat data...</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon blue">
+                <span class="material-symbols-rounded">groups</span>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Total Karyawan Platform</span>
+                <h2 class="stat-number" id="adminStatEmployees">-</h2>
+                <span class="stat-sub">Terdaftar di seluruh mitra</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon green">
+                <span class="material-symbols-rounded">account_balance_wallet</span>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Total Deposit Mitra</span>
+                <h2 class="stat-number" id="adminStatTotalBalance">Rp 0</h2>
+                <span class="stat-sub">Akumulasi saldo EWA aktif</span>
+              </div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-icon amber">
+                <span class="material-symbols-rounded">payments</span>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Total Pencairan EWA</span>
+                <h2 class="stat-number" id="adminStatDisbursed">Rp 0</h2>
+                <span class="stat-sub" id="adminStatDisbursedSub">0 transaksi berhasil</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card" style="margin-top: 20px;">
+            <div class="panel-header table-toolbar">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded text-purple">analytics</span>
+                <h3 class="panel-title">Ringkasan Mitra &amp; Kesehatan Saldo</h3>
+              </div>
+              <div class="toolbar-actions">
+                <button class="btn btn-secondary btn-sm" onclick="loadAdminPlatformOverview()">
+                  <span class="material-symbols-rounded">refresh</span>
+                  <span>Segarkan</span>
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="navigate('companies')">
+                  <span class="material-symbols-rounded">corporate_fare</span>
+                  <span>Kelola Mitra</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="simple-table">
+                <thead>
+                  <tr>
+                    <th>ID Perusahaan</th>
+                    <th>Nama Perusahaan</th>
+                    <th>Karyawan</th>
+                    <th>Saldo Deposit EWA</th>
+                    <th>Status Mitra</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOverviewCompaniesBody">
+                  <tr><td colspan="5" class="table-empty">Memuat ringkasan platform...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
         <!-- SECTION 6: MANAJEMEN PERUSAHAAN MITRA (Khusus Admin Cashper) -->
         <section id="sectionCompanies" class="content-section">
           <div class="panel-card">
@@ -866,6 +962,40 @@
                 </thead>
                 <tbody id="companiesTableBody">
                   <tr><td colspan="8" class="table-empty">Memuat daftar perusahaan mitra...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECTION 6B: SALDO & DEPOSIT MITRA (Khusus Super Admin Cashper) -->
+        <section id="sectionAdminBalances" class="content-section">
+          <div class="panel-card">
+            <div class="panel-header table-toolbar">
+              <div class="panel-title-group">
+                <span class="material-symbols-rounded text-purple">account_balance_wallet</span>
+                <h3 class="panel-title">Monitoring Saldo &amp; Deposit Mitra</h3>
+              </div>
+              <div class="toolbar-actions">
+                <button class="btn btn-secondary btn-sm" onclick="loadAdminBalances()">
+                  <span class="material-symbols-rounded">refresh</span>
+                  <span>Segarkan</span>
+                </button>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="simple-table">
+                <thead>
+                  <tr>
+                    <th>ID Perusahaan</th>
+                    <th>Nama Perusahaan</th>
+                    <th>Saldo Deposit Tersedia</th>
+                    <th>Kondisi Saldo</th>
+                    <th style="text-align:right;">Mutasi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBalancesTableBody">
+                  <tr><td colspan="5" class="table-empty">Memuat saldo deposit perusahaan mitra...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -1572,6 +1702,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204m"></script>
+  <script src="app.js?v=20261204n"></script>
 </body>
 </html>

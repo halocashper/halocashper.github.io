@@ -70,7 +70,11 @@ function checkUserSession() {
     if (landingPage) landingPage.classList.add('view-hidden');
     if (appLayout) appLayout.classList.remove('view-hidden');
     applyUserSessionUI();
-    navigate('overview');
+    if (currentAuth.role === 'super_admin') {
+      navigate('adminOverview');
+    } else {
+      navigate('overview');
+    }
   } else {
     if (landingPage) landingPage.classList.remove('view-hidden');
     if (appLayout) appLayout.classList.add('view-hidden');
@@ -89,6 +93,8 @@ function checkUserSession() {
 function applyUserSessionUI() {
   if (!currentAuth) return;
 
+  const navAdminOverview = document.getElementById('navAdminOverview');
+  const navAdminBalances = document.getElementById('navAdminBalances');
   const navOverview = document.getElementById('navOverview');
   const navCompanies = document.getElementById('navCompanies');
   const navEmployees = document.getElementById('navEmployees');
@@ -104,30 +110,37 @@ function applyUserSessionUI() {
   const sidebarUserCompany = document.getElementById('sidebarUserCompany');
 
   if (currentAuth.role === 'super_admin') {
-    // Super Admin Cashper: Akses lengkap semua tab operasional lintas perusahaan
-    if (navOverview) navOverview.style.display = 'flex';
+    // Super Admin Cashper: 4 tab khusus Platform B2B (berbeda dari HR)
+    if (navAdminOverview) navAdminOverview.style.display = 'flex';
     if (navCompanies) navCompanies.style.display = 'flex';
-    if (navEmployees) navEmployees.style.display = 'flex';
-    if (navWithdrawals) navWithdrawals.style.display = 'flex';
-    if (navPayroll) navPayroll.style.display = 'flex';
-    if (navDisbursement) navDisbursement.style.display = 'none';
+    if (navAdminBalances) navAdminBalances.style.display = 'flex';
     if (navEdukasi) navEdukasi.style.display = 'flex';
 
-    // Tampilkan tombol + Tambah Karyawan di topbar
-    if (btnTopbarAddEmployee) btnTopbarAddEmployee.style.display = 'inline-flex';
+    // Sembunyikan tab operasional internal HR
+    if (navOverview) navOverview.style.display = 'none';
+    if (navEmployees) navEmployees.style.display = 'none';
+    if (navWithdrawals) navWithdrawals.style.display = 'none';
+    if (navPayroll) navPayroll.style.display = 'none';
+    if (navDisbursement) navDisbursement.style.display = 'none';
+
+    // Sembunyikan tombol + Tambah Karyawan di topbar (khusus HR)
+    if (btnTopbarAddEmployee) btnTopbarAddEmployee.style.display = 'none';
 
     if (sidebarBrandSubtitle) sidebarBrandSubtitle.textContent = 'Super Admin';
     if (sidebarUserName) sidebarUserName.textContent = 'Admin Cashper';
     if (sidebarUserCompany) sidebarUserCompany.textContent = 'Penyedia Layanan Cashper';
   } else {
-    // Role HR Perusahaan Mitra: Akses penuh operasional karyawan & EWA perusahaan
-    if (navOverview) navOverview.style.display = 'flex';
+    // Role HR Perusahaan Mitra: 5 tab operasional karyawan & EWA perusahaan
+    if (navAdminOverview) navAdminOverview.style.display = 'none';
     if (navCompanies) navCompanies.style.display = 'none';
+    if (navAdminBalances) navAdminBalances.style.display = 'none';
+    if (navEdukasi) navEdukasi.style.display = 'none';
+
+    if (navOverview) navOverview.style.display = 'flex';
     if (navEmployees) navEmployees.style.display = 'flex';
     if (navWithdrawals) navWithdrawals.style.display = 'flex';
     if (navPayroll) navPayroll.style.display = 'flex';
     if (navDisbursement) navDisbursement.style.display = 'flex';
-    if (navEdukasi) navEdukasi.style.display = 'flex';
 
     // Tampilkan tombol + Tambah Karyawan di topbar untuk HR
     if (btnTopbarAddEmployee) btnTopbarAddEmployee.style.display = 'inline-flex';
@@ -169,12 +182,13 @@ function toggleSidebar() {
 }
 
 function navigate(sectionId) {
-  // Super Admin melihat Saldo EWA per perusahaan di tab Perusahaan Mitra, bukan halaman self-topup HR
-  if (currentAuth && currentAuth.role === 'super_admin' && sectionId === 'disbursement') {
-    sectionId = 'companies';
+  const superAdminTabs = ['adminOverview', 'companies', 'adminBalances', 'edukasi'];
+  const hrTabs = ['overview', 'employees', 'withdrawals', 'payroll', 'disbursement'];
+
+  if (currentAuth && currentAuth.role === 'super_admin' && !superAdminTabs.includes(sectionId)) {
+    sectionId = 'adminOverview';
   }
-  // Batasi HR agar tidak bisa membuka companies
-  if (currentAuth && currentAuth.role === 'hr' && sectionId === 'companies') {
+  if (currentAuth && currentAuth.role === 'hr' && !hrTabs.includes(sectionId)) {
     sectionId = 'overview';
   }
 
@@ -184,6 +198,8 @@ function navigate(sectionId) {
 
   // Section titles
   const titles = {
+    adminOverview: 'Ringkasan Platform Cashper',
+    adminBalances: 'Saldo & Deposit Perusahaan Mitra',
     overview: 'Dashboard Ringkasan',
     companies: 'Manajemen Perusahaan Mitra',
     employees: 'Data & Direktori Karyawan',
@@ -194,6 +210,8 @@ function navigate(sectionId) {
   };
 
   const navMap = {
+    adminOverview: 'navAdminOverview',
+    adminBalances: 'navAdminBalances',
     overview: 'navOverview',
     companies: 'navCompanies',
     employees: 'navEmployees',
@@ -212,6 +230,8 @@ function navigate(sectionId) {
   if (titleEl && titles[sectionId]) titleEl.textContent = titles[sectionId];
 
   // Refresh data on navigation
+  if (sectionId === 'adminOverview') loadAdminPlatformOverview();
+  if (sectionId === 'adminBalances') loadAdminBalances();
   if (sectionId === 'companies') loadCompanies();
   if (sectionId === 'employees') loadEmployees();
   if (sectionId === 'withdrawals') loadWithdrawals();
@@ -2290,7 +2310,7 @@ async function handleLoginAdmin(e) {
     applyUserSessionUI();
     showToast('Selamat datang di Portal Super Admin Cashper!', 'success');
 
-    navigate('overview');
+    navigate('adminOverview');
     loadCompanies();
 
   } catch (err) {
@@ -2926,5 +2946,167 @@ async function handleHrXenditTopup(e) {
       btn.disabled = false;
       btn.innerHTML = originalHtml;
     }
+  }
+}
+
+
+// -------------------------------------------------------------------
+// 11. Super Admin Platform Overview & Partner Balances Monitoring
+// -------------------------------------------------------------------
+async function fetchCompaniesWithBalances() {
+  let companies = [];
+  try {
+    const { data, error } = await supabaseClient
+      .from('companies')
+      .select('id, company_code, name, pic_name, pic_email, phone, is_active, disbursement_balance, created_at')
+      .order('created_at', { ascending: false });
+    if (!error && Array.isArray(data)) {
+      companies = data;
+    }
+  } catch (_) {}
+
+  if (!companies.length) {
+    try {
+      const { data: rpcData } = await supabaseClient.rpc('admin_get_companies');
+      if (Array.isArray(rpcData)) companies = rpcData;
+    } catch (_) {}
+  }
+
+  // Enrich with employee counts & accurate disbursement balance via RPC if missing
+  let employees = [];
+  try {
+    const { data: empRpc } = await supabaseClient.rpc('admin_get_employees');
+    if (Array.isArray(empRpc)) employees = empRpc;
+  } catch (_) {}
+
+  for (const c of companies) {
+    const code = (c.company_code || '').trim().toUpperCase();
+    const name = (c.name || '').trim().toLowerCase();
+    c._empCount = employees.filter(e => {
+      const ec = (e.company_code || '').trim().toUpperCase();
+      const en = (e.company || '').trim().toLowerCase();
+      return (code && ec === code) || (name && en === name);
+    }).length;
+
+    if (c.disbursement_balance === undefined || c.disbursement_balance === null) {
+      try {
+        const { data: balData } = await supabaseClient.rpc('get_company_disbursement_summary', { p_company_code: code });
+        if (balData && balData.disbursement_balance !== undefined) {
+          c.disbursement_balance = Number(balData.disbursement_balance) || 0;
+        }
+      } catch (_) {
+        c.disbursement_balance = 0;
+      }
+    } else {
+      c.disbursement_balance = Number(c.disbursement_balance) || 0;
+    }
+  }
+
+  return { companies, employees };
+}
+
+async function loadAdminPlatformOverview() {
+  const tbody = document.getElementById('adminOverviewCompaniesBody');
+  if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="table-empty">Memuat ringkasan platform...</td></tr>';
+
+  try {
+    const { companies, employees } = await fetchCompaniesWithBalances();
+
+    let withdrawals = [];
+    try {
+      const { data: wRpc } = await supabaseClient.rpc('admin_get_withdrawals');
+      if (Array.isArray(wRpc)) withdrawals = wRpc;
+    } catch (_) {}
+
+    const activeCompanies = companies.filter(c => c.is_active !== false).length;
+    const totalBalance = companies.reduce((sum, c) => sum + (Number(c.disbursement_balance) || 0), 0);
+    const totalEmployees = employees.filter(e => (e.email || '').toLowerCase() !== 'halo.cashper@gmail.com').length;
+    const disbursedList = withdrawals.filter(w => {
+      const st = (w.status || '').toUpperCase();
+      return st === 'DISBURSED' || st === 'COMPLETED' || st === 'SUCCESS' || st === 'SUCCEEDED';
+    });
+    const totalDisbursed = disbursedList.reduce((sum, w) => sum + (Number(w.amount) || 0), 0);
+
+    const elComp = document.getElementById('adminStatCompanies');
+    const elCompSub = document.getElementById('adminStatCompaniesSub');
+    const elEmp = document.getElementById('adminStatEmployees');
+    const elBal = document.getElementById('adminStatTotalBalance');
+    const elDisb = document.getElementById('adminStatDisbursed');
+    const elDisbSub = document.getElementById('adminStatDisbursedSub');
+
+    if (elComp) elComp.textContent = String(companies.length);
+    if (elCompSub) elCompSub.textContent = `${activeCompanies} mitra aktif`;
+    if (elEmp) elEmp.textContent = String(totalEmployees);
+    if (elBal) elBal.textContent = formatRupiah(totalBalance);
+    if (elDisb) elDisb.textContent = formatRupiah(totalDisbursed);
+    if (elDisbSub) elDisbSub.textContent = `${disbursedList.length} pencairan berhasil`;
+
+    if (tbody) {
+      if (!companies.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="table-empty">Belum ada perusahaan mitra terdaftar.</td></tr>';
+      } else {
+        tbody.innerHTML = companies.map(c => {
+          const statusBadge = c.is_active !== false
+            ? '<span class="status-tag active"><span class="material-symbols-rounded" style="font-size:14px;">check_circle</span> Aktif</span>'
+            : '<span class="status-tag inactive"><span class="material-symbols-rounded" style="font-size:14px;">cancel</span> Nonaktif</span>';
+          return `
+            <tr>
+              <td><span class="company-code-pill">${escapeHtml(c.company_code)}</span></td>
+              <td><div style="font-weight:600; color:var(--text-main);">${escapeHtml(c.name)}</div></td>
+              <td><span style="font-weight:600;">${c._empCount} orang</span></td>
+              <td><strong class="emp-salary">${formatRupiah(c.disbursement_balance || 0)}</strong></td>
+              <td>${statusBadge}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+  } catch (err) {
+    console.error('loadAdminPlatformOverview error:', err);
+    if (tbody) tbody.innerHTML = `<tr><td colspan="5" class="table-empty text-red">Gagal memuat ringkasan: ${escapeHtml(err.message)}</td></tr>`;
+  }
+}
+
+async function loadAdminBalances() {
+  const tbody = document.getElementById('adminBalancesTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = '<tr><td colspan="5" class="table-empty">Memuat saldo deposit perusahaan mitra...</td></tr>';
+
+  try {
+    const { companies } = await fetchCompaniesWithBalances();
+    if (!companies.length) {
+      tbody.innerHTML = '<tr><td colspan="5" class="table-empty">Belum ada perusahaan mitra terdaftar.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = companies.map(c => {
+      const bal = Number(c.disbursement_balance) || 0;
+      const healthBadge = bal >= 500000
+        ? '<span class="status-tag active"><span class="material-symbols-rounded" style="font-size:14px;">verified</span> Saldo Aman</span>'
+        : bal > 0
+          ? '<span class="status-tag pending"><span class="material-symbols-rounded" style="font-size:14px;">warning</span> Saldo Menipis</span>'
+          : '<span class="status-tag inactive"><span class="material-symbols-rounded" style="font-size:14px;">error</span> Saldo Kosong</span>';
+
+      return `
+        <tr>
+          <td><span class="company-code-pill">${escapeHtml(c.company_code)}</span></td>
+          <td>
+            <div style="font-weight:600; color:var(--text-main);">${escapeHtml(c.name)}</div>
+            <div class="emp-sub">${escapeHtml(c.pic_email || '-')}</div>
+          </td>
+          <td><strong class="emp-salary" style="font-size:0.95rem;">${formatRupiah(bal)}</strong></td>
+          <td>${healthBadge}</td>
+          <td style="text-align:right;">
+            <button class="btn btn-primary btn-sm" onclick="openCompanyDisbursementModal('${escapeHtml(c.company_code)}', '${escapeHtml(c.name)}')">
+              <span class="material-symbols-rounded" style="font-size:15px;">receipt_long</span>
+              <span>Lihat Mutasi</span>
+            </button>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  } catch (err) {
+    console.error('loadAdminBalances error:', err);
+    tbody.innerHTML = `<tr><td colspan="5" class="table-empty text-red">Gagal memuat saldo mitra: ${escapeHtml(err.message)}</td></tr>`;
   }
 }
