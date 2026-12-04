@@ -1572,29 +1572,13 @@
       <div class="modal-body">
         <input type="hidden" id="adminDisbCompanyCode">
 
-        <!-- Saldo & Form Top-Up Manual -->
-        <div style="background:rgba(124,45,184,0.12); border:1px solid rgba(124,45,184,0.28); border-radius:var(--radius-md); padding:14px; margin-bottom:16px;">
+        <!-- Saldo Deposit EWA Perusahaan (Read-Only Monitoring) -->
+        <div style="background:rgba(124,45,184,0.12); border:1px solid rgba(124,45,184,0.28); border-radius:var(--radius-md); padding:16px; margin-bottom:16px;">
           <div style="font-size:0.78rem; color:var(--text-muted);">Saldo Deposit EWA Saat Ini</div>
-          <div id="adminDisbBalance" style="font-size:1.5rem; font-weight:700; color:#fff; margin:4px 0 12px;">Rp 0</div>
-
-          <form id="adminTopupForm" onsubmit="handleAdminTopupDeposit(event)">
-            <div class="form-grid">
-              <div class="form-group">
-                <label>Nominal Top-Up (Rp) <span class="required">*</span></label>
-                <input type="number" id="adminTopupAmount" min="10000" step="10000" placeholder="Contoh: 10000000" required>
-              </div>
-              <div class="form-group">
-                <label>Catatan Top-Up</label>
-                <input type="text" id="adminTopupNote" placeholder="Contoh: Transfer BCA tgl 4 Des">
-              </div>
-            </div>
-            <div style="margin-top:10px; display:flex; justify-content:flex-end;">
-              <button type="submit" class="btn btn-primary btn-sm" id="btnSubmitAdminTopup">
-                <span class="material-symbols-rounded" style="font-size:16px;">add_card</span>
-                <span>Tambah Saldo Deposit</span>
-              </button>
-            </div>
-          </form>
+          <div id="adminDisbBalance" style="font-size:1.65rem; font-weight:700; color:#fff; margin-top:4px;">Rp 0</div>
+          <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;">
+            Pengisian saldo dilakukan mandiri oleh HR perusahaan melalui Xendit (VA / QRIS).
+          </div>
         </div>
 
         <!-- Riwayat Mutasi Singkat -->
@@ -1622,6 +1606,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204"></script>
+  <script src="app.js?v=20261204b"></script>
 </body>
 </html>

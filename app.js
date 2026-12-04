@@ -2797,12 +2797,10 @@ async function loadHrDisbursement() {
   }
 }
 
-// --- Super Admin: Kelola Saldo Deposit Perusahaan ---
+// --- Super Admin: Pantau Saldo Deposit Perusahaan (Read-Only) ---
 async function openCompanyDisbursementModal(companyCode, companyName) {
   document.getElementById('adminDisbCompanyCode').value = companyCode;
   document.getElementById('modalDisbTitle').textContent = `Saldo Deposit EWA — ${companyName} (${companyCode})`;
-  document.getElementById('adminTopupAmount').value = '';
-  document.getElementById('adminTopupNote').value = '';
   document.getElementById('companyDisbursementModal').classList.add('show');
   await refreshAdminCompanyDisbursement(companyCode);
 }
@@ -2848,40 +2846,6 @@ async function refreshAdminCompanyDisbursement(companyCode) {
     if (logsBody) {
       logsBody.innerHTML = `<tr><td colspan="4" class="table-empty">Gagal memuat data: ${escapeHtml(err.message)}</td></tr>`;
     }
-  }
-}
-
-async function handleAdminTopupDeposit(e) {
-  e.preventDefault();
-  const companyCode = document.getElementById('adminDisbCompanyCode').value;
-  const amount = parseInt(document.getElementById('adminTopupAmount').value, 10);
-  const note = document.getElementById('adminTopupNote').value.trim() || 'Top-up saldo deposit EWA';
-
-  if (!companyCode || isNaN(amount) || amount <= 0) {
-    showToast('Nominal top-up tidak valid.', 'error');
-    return;
-  }
-
-  const btn = document.getElementById('btnSubmitAdminTopup');
-  if (btn) btn.disabled = true;
-
-  try {
-    const { data, error } = await supabaseClient.rpc('admin_topup_company_deposit', {
-      p_company_code: companyCode,
-      p_amount: amount,
-      p_note: note
-    });
-    if (error) throw error;
-    if (!data || data.success === false) throw new Error(data?.error || 'Gagal top-up saldo.');
-
-    showToast(`Berhasil top-up ${formatRupiah(amount)} untuk ${companyCode}.`, 'success');
-    document.getElementById('adminTopupAmount').value = '';
-    document.getElementById('adminTopupNote').value = '';
-    await refreshAdminCompanyDisbursement(companyCode);
-  } catch (err) {
-    showToast('Gagal top-up: ' + err.message, 'error');
-  } finally {
-    if (btn) btn.disabled = false;
   }
 }
 
