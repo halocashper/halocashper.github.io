@@ -110,11 +110,11 @@ function applyUserSessionUI() {
   const sidebarUserCompany = document.getElementById('sidebarUserCompany');
 
   if (currentAuth.role === 'super_admin') {
-    // Super Admin Cashper: 4 tab khusus Platform B2B (berbeda dari HR)
+    // Super Admin Cashper: 3 tab khusus Platform B2B (berbeda dari HR)
     if (navAdminOverview) navAdminOverview.style.display = 'flex';
     if (navCompanies) navCompanies.style.display = 'flex';
     if (navAdminBalances) navAdminBalances.style.display = 'flex';
-    if (navEdukasi) navEdukasi.style.display = 'flex';
+    if (navEdukasi) navEdukasi.style.display = 'none';
 
     // Sembunyikan tab operasional internal HR
     if (navOverview) navOverview.style.display = 'none';
@@ -182,7 +182,7 @@ function toggleSidebar() {
 }
 
 function navigate(sectionId) {
-  const superAdminTabs = ['adminOverview', 'companies', 'adminBalances', 'edukasi'];
+  const superAdminTabs = ['adminOverview', 'companies', 'adminBalances'];
   const hrTabs = ['overview', 'employees', 'withdrawals', 'payroll', 'disbursement'];
 
   if (currentAuth && currentAuth.role === 'super_admin' && !superAdminTabs.includes(sectionId)) {
@@ -2958,7 +2958,7 @@ async function fetchCompaniesWithBalances() {
   try {
     const { data, error } = await supabaseClient
       .from('companies')
-      .select('id, company_code, name, pic_name, pic_email, phone, is_active, disbursement_balance, created_at')
+      .select('id, company_code, name, pic_name, pic_email, phone, is_active, ewa_deposit_balance, created_at')
       .order('created_at', { ascending: false });
     if (!error && Array.isArray(data)) {
       companies = data;
@@ -2972,7 +2972,7 @@ async function fetchCompaniesWithBalances() {
     } catch (_) {}
   }
 
-  // Enrich with employee counts & accurate disbursement balance via RPC if missing
+  // Enrich with employee counts & accurate ewa_deposit_balance via get_company_disbursement_info
   let employees = [];
   try {
     const { data: empRpc } = await supabaseClient.rpc('admin_get_employees');
@@ -2988,18 +2988,17 @@ async function fetchCompaniesWithBalances() {
       return (code && ec === code) || (name && en === name);
     }).length;
 
-    if (c.disbursement_balance === undefined || c.disbursement_balance === null) {
+    let bal = Number(c.ewa_deposit_balance);
+    if (!Number.isFinite(bal) || c.ewa_deposit_balance === undefined || c.ewa_deposit_balance === null) {
+      bal = 0;
       try {
-        const { data: balData } = await supabaseClient.rpc('get_company_disbursement_summary', { p_company_code: code });
-        if (balData && balData.disbursement_balance !== undefined) {
-          c.disbursement_balance = Number(balData.disbursement_balance) || 0;
+        const { data: balData } = await supabaseClient.rpc('get_company_disbursement_info', { p_company_code: code });
+        if (balData && balData.ewa_deposit_balance !== undefined) {
+          bal = Number(balData.ewa_deposit_balance) || 0;
         }
-      } catch (_) {
-        c.disbursement_balance = 0;
-      }
-    } else {
-      c.disbursement_balance = Number(c.disbursement_balance) || 0;
+      } catch (_) {}
     }
+    c.disbursement_balance = bal;
   }
 
   return { companies, employees };
