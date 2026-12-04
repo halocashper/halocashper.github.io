@@ -164,7 +164,7 @@ function navigate(sectionId) {
     employees: 'Data & Direktori Karyawan',
     withdrawals: 'Riwayat Transaksi EWA',
     payroll: 'Rekap Pemotongan Payroll',
-    disbursement: 'Rekening Perusahaan & Saldo Deposit EWA',
+    disbursement: 'Saldo Deposit EWA',
     edukasi: 'Manajemen Video Edukasi'
   };
 
@@ -2410,9 +2410,9 @@ function renderCompaniesTable(list) {
         <td>${statusBadge}</td>
         <td style="text-align:right;">
           <div class="table-row-actions">
-            <button class="btn btn-primary btn-sm" onclick="openCompanyDisbursementModal('${escapeHtml(c.company_code)}', '${escapeHtml(c.name)}')" title="Kelola Rekening & Saldo Deposit EWA">
+            <button class="btn btn-primary btn-sm" onclick="openCompanyDisbursementModal('${escapeHtml(c.company_code)}', '${escapeHtml(c.name)}')" title="Kelola Saldo Deposit EWA">
               <span class="material-symbols-rounded" style="font-size:15px;">account_balance_wallet</span>
-              <span>Saldo & Rek</span>
+              <span>Saldo EWA</span>
             </button>
             <button class="btn btn-secondary btn-sm" onclick="openEditCompanyModal('${c.id}')" title="Edit Perusahaan">
               <span class="material-symbols-rounded" style="font-size:15px;">edit</span>
@@ -2729,7 +2729,7 @@ async function deleteCompany(id, code, name) {
 
 
 // ===================================================================
-// 11. REKENING PERUSAHAAN & SALDO DEPOSIT EWA (Skema 1 - Xendit Payouts)
+// 11. SALDO DEPOSIT EWA & TOP-UP XENDIT (Skema 1 - Xendit Payouts)
 // ===================================================================
 function formatDepositLogTypeBadge(type) {
   switch (type) {
@@ -2750,8 +2750,6 @@ async function loadHrDisbursement() {
   if (!currentAuth || !currentAuth.companyCode) return;
 
   const balanceEl = document.getElementById('hrDepositBalanceText');
-  const statusEl = document.getElementById('hrBankStatusBadge');
-  const summaryEl = document.getElementById('hrBankSummaryText');
   const logsBody = document.getElementById('hrDepositLogsBody');
 
   if (logsBody) {
@@ -2765,40 +2763,11 @@ async function loadHrDisbursement() {
 
     if (error) throw error;
     if (!data || data.success === false) {
-      throw new Error(data?.error || 'Gagal memuat data rekening perusahaan.');
+      throw new Error(data?.error || 'Gagal memuat saldo deposit perusahaan.');
     }
 
     if (balanceEl) balanceEl.textContent = formatRupiah(data.ewa_deposit_balance || 0);
 
-    const hasBank = Boolean(data.bank_account_number);
-    if (statusEl) {
-      if (!hasBank) {
-        statusEl.innerHTML = `<span class="status-tag inactive">Belum Diatur</span>`;
-      } else if (data.is_bank_verified) {
-        statusEl.innerHTML = `<span class="status-tag active"><span class="material-symbols-rounded" style="font-size:14px;">verified</span> Terverifikasi Admin</span>`;
-      } else {
-        statusEl.innerHTML = `<span class="status-tag" style="background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">Menunggu Verifikasi Admin</span>`;
-      }
-    }
-
-    if (summaryEl) {
-      summaryEl.textContent = hasBank
-        ? `${data.bank_name || data.bank_code} • ${data.bank_account_number} a.n. ${data.bank_account_name || '-'}`
-        : 'Silakan lengkapi nomor rekening perusahaan di bawah.';
-    }
-
-    // Isi nilai form HR
-    const bankCodeSel = document.getElementById('hrBankCode');
-    const acctNumEl = document.getElementById('hrBankAccountNumber');
-    const acctNameEl = document.getElementById('hrBankAccountName');
-    const autoDisbEl = document.getElementById('hrAutoDisburse');
-
-    if (bankCodeSel && data.bank_code) bankCodeSel.value = data.bank_code;
-    if (acctNumEl) acctNumEl.value = data.bank_account_number || '';
-    if (acctNameEl) acctNameEl.value = data.bank_account_name || data.name || '';
-    if (autoDisbEl) autoDisbEl.value = String(data.auto_disburse !== false);
-
-    // Render tabel mutasi saldo
     const logs = Array.isArray(data.logs) ? data.logs : [];
     if (logsBody) {
       if (logs.length === 0) {
@@ -2828,48 +2797,10 @@ async function loadHrDisbursement() {
   }
 }
 
-async function handleSaveHrCompanyBank(e) {
-  e.preventDefault();
-  if (!currentAuth || !currentAuth.companyCode) return;
-
-  const bankCodeSel = document.getElementById('hrBankCode');
-  const bankCode = bankCodeSel.value;
-  const bankName = bankCodeSel.options[bankCodeSel.selectedIndex]?.text || bankCode;
-  const accountNumber = document.getElementById('hrBankAccountNumber').value.trim();
-  const accountName = document.getElementById('hrBankAccountName').value.trim();
-  const autoDisburse = document.getElementById('hrAutoDisburse').value === 'true';
-
-  const btn = document.getElementById('btnSaveHrBank');
-  if (btn) btn.disabled = true;
-
-  try {
-    const { data, error } = await supabaseClient.rpc('hr_update_company_bank', {
-      p_company_code: currentAuth.companyCode,
-      p_bank_code: bankCode,
-      p_bank_name: bankName,
-      p_bank_account_number: accountNumber,
-      p_bank_account_name: accountName,
-      p_auto_disburse: autoDisburse
-    });
-
-    if (error) throw error;
-    if (!data || data.success === false) {
-      throw new Error(data?.error || 'Gagal menyimpan rekening perusahaan.');
-    }
-
-    showToast('Rekening & pengaturan pencairan perusahaan berhasil disimpan.', 'success');
-    await loadHrDisbursement();
-  } catch (err) {
-    showToast('Gagal menyimpan: ' + err.message, 'error');
-  } finally {
-    if (btn) btn.disabled = false;
-  }
-}
-
-// --- Super Admin: Kelola Rekening & Top-Up Deposit Perusahaan ---
+// --- Super Admin: Kelola Saldo Deposit Perusahaan ---
 async function openCompanyDisbursementModal(companyCode, companyName) {
   document.getElementById('adminDisbCompanyCode').value = companyCode;
-  document.getElementById('modalDisbTitle').textContent = `Saldo & Rekening — ${companyName} (${companyCode})`;
+  document.getElementById('modalDisbTitle').textContent = `Saldo Deposit EWA — ${companyName} (${companyCode})`;
   document.getElementById('adminTopupAmount').value = '';
   document.getElementById('adminTopupNote').value = '';
   document.getElementById('companyDisbursementModal').classList.add('show');
@@ -2877,12 +2808,8 @@ async function openCompanyDisbursementModal(companyCode, companyName) {
 }
 
 async function refreshAdminCompanyDisbursement(companyCode) {
-  const bankInfoEl = document.getElementById('adminDisbBankInfo');
-  const bankStatusEl = document.getElementById('adminDisbBankStatus');
   const balanceEl = document.getElementById('adminDisbBalance');
   const logsBody = document.getElementById('adminDisbLogsBody');
-  const btnVerify = document.getElementById('btnAdminVerifyBank');
-  const btnUnverify = document.getElementById('btnAdminUnverifyBank');
 
   if (logsBody) logsBody.innerHTML = '<tr><td colspan="4" class="table-empty">Memuat mutasi...</td></tr>';
 
@@ -2894,25 +2821,6 @@ async function refreshAdminCompanyDisbursement(companyCode) {
     if (error) throw error;
     if (!data || data.success === false) {
       throw new Error(data?.error || 'Gagal memuat info perusahaan.');
-    }
-
-    const hasBank = Boolean(data.bank_account_number);
-    bankInfoEl.textContent = hasBank
-      ? `${data.bank_name || data.bank_code} • ${data.bank_account_number} (a.n. ${data.bank_account_name || '-'})`
-      : 'HR perusahaan belum mengatur nomor rekening.';
-
-    if (!hasBank) {
-      bankStatusEl.innerHTML = `<span class="status-tag inactive">Belum Diatur</span>`;
-      if (btnVerify) btnVerify.style.display = 'none';
-      if (btnUnverify) btnUnverify.style.display = 'none';
-    } else if (data.is_bank_verified) {
-      bankStatusEl.innerHTML = `<span class="status-tag active">Terverifikasi</span>`;
-      if (btnVerify) btnVerify.style.display = 'none';
-      if (btnUnverify) btnUnverify.style.display = 'inline-flex';
-    } else {
-      bankStatusEl.innerHTML = `<span class="status-tag" style="background:rgba(245,158,11,0.16); color:#fbbf24; border:1px solid rgba(245,158,11,0.35);">Menunggu Verifikasi</span>`;
-      if (btnVerify) btnVerify.style.display = 'inline-flex';
-      if (btnUnverify) btnUnverify.style.display = 'none';
     }
 
     balanceEl.textContent = formatRupiah(data.ewa_deposit_balance || 0);
@@ -2937,26 +2845,9 @@ async function refreshAdminCompanyDisbursement(companyCode) {
     }
   } catch (err) {
     console.error('refreshAdminCompanyDisbursement error:', err);
-    bankInfoEl.textContent = 'Gagal memuat data: ' + err.message;
-  }
-}
-
-async function handleAdminVerifyBank(verified) {
-  const companyCode = document.getElementById('adminDisbCompanyCode').value;
-  if (!companyCode) return;
-
-  try {
-    const { data, error } = await supabaseClient.rpc('admin_verify_company_bank', {
-      p_company_code: companyCode,
-      p_verified: verified
-    });
-    if (error) throw error;
-    if (!data || data.success === false) throw new Error(data?.error || 'Gagal memperbarui verifikasi.');
-
-    showToast(verified ? 'Rekening perusahaan berhasil diverifikasi.' : 'Verifikasi rekening dibatalkan.', 'success');
-    await refreshAdminCompanyDisbursement(companyCode);
-  } catch (err) {
-    showToast('Gagal verifikasi: ' + err.message, 'error');
+    if (logsBody) {
+      logsBody.innerHTML = `<tr><td colspan="4" class="table-empty">Gagal memuat data: ${escapeHtml(err.message)}</td></tr>`;
+    }
   }
 }
 
