@@ -1372,24 +1372,23 @@ async function markWithdrawalSuccess(id) {
 }
 
 async function clearAllWithdrawals() {
-  if (!confirm('Apakah Anda yakin ingin MENGHAPUS SEMUA data riwayat transaksi EWA di seluruh akun karyawan agar data kembali fresh (bersih/nol)?')) {
+  if (!confirm('Apakah Anda yakin ingin MENGHAPUS SEMUA data riwayat transaksi EWA perusahaan ini agar data kembali fresh (bersih/nol)?')) {
     return;
   }
   try {
-    const { error } = await supabaseClient.rpc('admin_clear_all_withdrawals');
-    if (error) {
-      // Direct delete fallback
-      const { error: delErr } = await supabaseClient
-        .from('ewa_withdrawals')
-        .delete()
-        .neq('id', '00000000-0000-0000-0000-000000000000');
-      if (delErr) throw delErr;
+    const companyCode = currentAuth?.companyCode || null;
+    const { data, error } = await supabaseClient.rpc('admin_clear_all_withdrawals', {
+      p_company_code: companyCode
+    });
+    if (error) throw error;
+    if (data && data.success === false) {
+      throw new Error(data.error || 'Gagal membersihkan data transaksi.');
     }
+
     showToast('Semua data transaksi EWA berhasil dibersihkan! Saldo & limit karyawan kembali utuh.', 'success');
     allWithdrawals = [];
-    loadWithdrawals();
-    loadDashboardStats();
-    loadPayrollRecap();
+    await loadWithdrawals();
+    if (typeof loadPayrollRecap === 'function') loadPayrollRecap();
   } catch (err) {
     showToast('Gagal membersihkan data: ' + err.message, 'error');
   }
