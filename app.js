@@ -1356,7 +1356,10 @@ function renderOverviewWithdrawals(list) {
       <tr>
         <td><code>${escapeHtml(w.reference_id || (w.id ? w.id.substring(0, 8) : '-'))}</code></td>
         <td><strong>${escapeHtml(w.employee_name || '-')}</strong></td>
-        <td>${formatRupiah(w.amount)}</td>
+        <td>
+          <strong>${formatRupiah(w.amount)}</strong>
+          ${Number(w.fee || 0) > 0 ? `<div class="emp-sub" style="font-size:0.71rem;">Diterima ${formatRupiah(Number(w.net_amount || (w.amount - w.fee)))}</div>` : ''}
+        </td>
         <td><span class="status-tag ${statusClass}">${statusLabel}</span></td>
       </tr>
     `;
