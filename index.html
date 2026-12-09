@@ -215,7 +215,7 @@
         <div class="lp-card">
           <div class="lp-icon-box"><span class="material-symbols-rounded">receipt_long</span></div>
           <h3 class="lp-card-title">Biaya transparan</h3>
-          <p class="lp-card-desc">Karyawan menerima 100% nominal penarikan tanpa potongan tersembunyi, dengan subsidi perusahaan flat Rp 1.250 per transaksi.</p>
+          <p class="lp-card-desc">Skema biaya transparan: subsidi perusahaan Rp 2.000 dan biaya admin karyawan flat Rp 3.000 per transaksi, tanpa biaya tersembunyi.</p>
         </div>
 
         <div class="lp-card">
@@ -439,7 +439,7 @@
                 <span class="stat-caption">Subsidi EWA Perusahaan</span>
                 <span class="stat-number" id="overviewMonthlySubsidy">Rp 0</span>
                 <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">
-                  Rp 1.250 / tx • <span id="overviewMonthlySubsidyTxCount">0</span> tx (Bulan Ini)
+                  Rp 2.000 / tx • <span id="overviewMonthlySubsidyTxCount">0</span> tx (Bulan Ini)
                 </span>
               </div>
             </div>
@@ -570,7 +570,7 @@
                 <span class="stat-caption">Subsidi EWA Perusahaan (Bulan Berjalan)</span>
                 <span class="stat-number" id="ewaSubsidyCurrentMonth">Rp 0</span>
                 <span style="font-size: 0.74rem; color: var(--text-muted); margin-top: 2px;">
-                  Rp 1.250 / tx • <strong id="ewaCountCurrentMonth">0</strong> transaksi (Reset tiap awal bulan)
+                  Rp 2.000 / tx • <strong id="ewaCountCurrentMonth">0</strong> transaksi (Reset tiap awal bulan)
                 </span>
               </div>
             </div>
@@ -610,7 +610,7 @@
                   <h3 class="panel-title">Riwayat Transaksi EWA & Subsidi Perusahaan</h3>
                 </div>
                 <p class="section-subtitle" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-                  Perusahaan memberikan subsidi fee <strong>Rp 1.250 per transaksi</strong> untuk setiap akses penarikan gaji karyawan.
+                  Skema Split Fee: perusahaan mensubsidi <strong>Rp 2.000/tx</strong> dan biaya admin karyawan <strong>Rp 3.000/tx</strong>.
                 </p>
               </div>
               <div class="toolbar-actions" style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
@@ -668,7 +668,7 @@
                   <strong style="color: var(--text-main); font-size: 1rem;" id="bannerEmpAmount">Rp 0</strong>
                 </div>
                 <div style="text-align: right;">
-                  <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Subsidi Perusahaan (Rp 1.250/tx)</span>
+                  <span style="font-size: 0.72rem; color: var(--text-muted); display: block;">Subsidi Perusahaan (Rp 2.000/tx)</span>
                   <strong style="color: #22c55e; font-size: 1rem;" id="bannerEmpSubsidy">Rp 0</strong>
                 </div>
                 <button class="btn btn-secondary btn-sm" onclick="resetEwaEmployeeFilter()" title="Hapus filter karyawan" style="padding: 4px 8px;">
@@ -708,7 +708,7 @@
                   <h3 class="panel-title" id="monthlySubsidyTitle">Histori & Arsip Subsidi Bulanan Perusahaan</h3>
                 </div>
                 <p class="section-subtitle" id="monthlySubsidySubtitle" style="font-size: 0.82rem; color: var(--text-muted); margin-top: 4px;">
-                  Rekap total biaya subsidi Rp 1.250/transaksi per bulan. Histori bulan yang telah lewat tetap tersimpan dan dapat diaudit kapan saja.
+                  Rekap total biaya subsidi Rp 2.000/transaksi per bulan. Histori bulan yang telah lewat tetap tersimpan dan dapat diaudit kapan saja.
                 </p>
               </div>
             </div>
@@ -720,7 +720,7 @@
                     <th>Status Periode</th>
                     <th>Jumlah Transaksi EWA</th>
                     <th>Total Nominal EWA</th>
-                    <th>Total Subsidi Ditanggung Kantor (Rp 1.250/tx)</th>
+                    <th>Total Subsidi Ditanggung Kantor (Rp 2.000/tx)</th>
                     <th style="text-align: right;">Aksi</th>
                   </tr>
                 </thead>
@@ -787,7 +787,7 @@
                   <span class="stat-caption">Total Subsidi EWA Perusahaan</span>
                   <span class="stat-number" id="payrollTotalSubsidy">Rp 0</span>
                   <span style="font-size: 0.72rem; color: var(--text-muted); margin-top: 2px;">
-                    100% Ditanggung Kantor (Rp 1.250/tx)
+                    Split Fee: Kantor Rp 2.000/tx • Karyawan Rp 3.000/tx
                   </span>
                 </div>
               </div>
@@ -802,7 +802,7 @@
                     <th>Gaji Pokok Bulanan</th>
                     <th>Total EWA Dicairkan</th>
                     <th>Frekuensi EWA</th>
-                    <th>Subsidi Kantor (Rp 1.250/tx)</th>
+                    <th>Subsidi Kantor (Rp 2.000/tx)</th>
                     <th>Sisa Gaji Bersih (Ditransfer Payday)</th>
                     <th>Status Payroll</th>
                   </tr>
@@ -1702,6 +1702,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261204o"></script>
+  <script src="app.js?v=20261209a"></script>
 </body>
 </html>

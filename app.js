@@ -17,7 +17,7 @@ let allCompanies = [];
 // Session Multi-Tenant & Role (HR Perusahaan vs Super Admin Cashper)
 let currentAuth = null;
 
-const EWA_SUBSIDY_FEE_PER_TX = 1250; // Fee subsidi perusahaan per transaksi EWA (Rp 1.250 / tx)
+const EWA_SUBSIDY_FEE_PER_TX = 2000; // Fee subsidi perusahaan per transaksi EWA (Split Fee: Kantor Rp 2.000 + Karyawan Rp 3.000)
 let selectedEwaMonthFilter = 'current'; // 'current' (bulan berjalan), 'all', atau 'YYYY-MM'
 let selectedEwaEmployeeFilter = 'all'; // 'all' atau key email/nama karyawan
 let selectedEwaSearchQuery = ''; // teks pencarian nama karyawan
@@ -844,7 +844,7 @@ async function toggleEmployeeStatus(empId, currentActive) {
 
 // -------------------------------------------------------------------
 // -------------------------------------------------------------------
-// 5. Withdrawals & Subsidi Management (Rp 1.250 / tx)
+// 5. Withdrawals & Subsidi Management (Rp 2.000 / tx)
 // -------------------------------------------------------------------
 function getYearMonthKey(dateStr) {
   if (!dateStr) return '';
@@ -1148,7 +1148,7 @@ function applyEwaFilterAndRender() {
       if (subEl) subEl.textContent = `Total ${empAllTimeTx.length}x transaksi EWA tercatat (${periodLabel}: ${filteredList.length}x transaksi)`;
       if (countEl) countEl.textContent = `${empAllTimeTx.length}x Transaksi`;
       if (amountEl) amountEl.textContent = formatRupiah(totalEmpAmount);
-      if (subsdEl) subsdEl.textContent = `${formatRupiah(totalEmpSubsidy)} (${empAllTimeTx.length} × Rp 1.250)`;
+      if (subsdEl) subsdEl.textContent = `${formatRupiah(totalEmpSubsidy)} (${empAllTimeTx.length} × Rp 2.000)`;
     } else {
       bannerEl.style.display = 'none';
     }
@@ -1212,7 +1212,7 @@ function renderWithdrawalsTable(list) {
         <td>
           <div class="subsidy-badge">
             <span class="material-symbols-rounded" style="font-size: 13px;">check_circle</span>
-            <span>Rp 1.250</span>
+            <span>Rp 2.000</span>
           </div>
           <div style="font-size: 0.7rem; color: var(--text-muted); margin-top: 2px;">Disubsidi Kantor</div>
         </td>
@@ -1275,9 +1275,9 @@ function renderMonthlySubsidyArchive() {
 
   if (subtitleEl) {
     if (isEmployeeFiltered) {
-      subtitleEl.textContent = `Rincian frekuensi transaksi dan beban subsidi perusahaan Rp 1.250/tx yang telah dinikmati per bulan.`;
+      subtitleEl.textContent = `Rincian frekuensi transaksi dan beban subsidi perusahaan Rp 2.000/tx yang telah dinikmati per bulan.`;
     } else {
-      subtitleEl.textContent = `Rekap total biaya subsidi Rp 1.250/transaksi per bulan. Histori bulan yang telah lewat tetap tersimpan dan dapat diaudit kapan saja.`;
+      subtitleEl.textContent = `Rekap total biaya subsidi Rp 2.000/transaksi per bulan. Histori bulan yang telah lewat tetap tersimpan dan dapat diaudit kapan saja.`;
     }
   }
 
@@ -1327,7 +1327,7 @@ function renderMonthlySubsidyArchive() {
         <td>${formatRupiah(totalAmount)}</td>
         <td>
           <strong class="text-green">${formatRupiah(totalSubsidy)}</strong>
-          <div style="font-size: 0.7rem; color: var(--text-muted);">Rp 1.250 × ${count} tx</div>
+          <div style="font-size: 0.7rem; color: var(--text-muted);">Rp 2.000 × ${count} tx</div>
         </td>
         <td style="text-align: right;">${actionButton}</td>
       </tr>
