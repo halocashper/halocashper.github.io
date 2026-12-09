@@ -1208,7 +1208,10 @@ function renderWithdrawalsTable(list) {
           <div class="emp-name">${escapeHtml(w.employee_name || '-')}</div>
           <div class="emp-sub">${escapeHtml(w.email || '-')}</div>
         </td>
-        <td class="emp-salary"><strong>${formatRupiah(w.amount)}</strong></td>
+        <td class="emp-salary">
+          <strong>${formatRupiah(w.amount)}</strong>
+          ${Number(w.fee || 0) > 0 ? `<div class="emp-sub" style="font-size:0.71rem;">Diterima ${formatRupiah(Number(w.net_amount || (w.amount - w.fee)))} (Admin ${formatRupiah(w.fee)})</div>` : ''}
+        </td>
         <td>
           <div class="subsidy-badge">
             <span class="material-symbols-rounded" style="font-size: 13px;">check_circle</span>
