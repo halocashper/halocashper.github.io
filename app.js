@@ -476,17 +476,11 @@ function openAddEmployeeModal() {
 
   const compInput = document.getElementById('addCompany');
   if (compInput) {
-    if (currentAuth && currentAuth.role === 'hr') {
-      compInput.value = currentAuth.companyName || currentAuth.companyCode;
-      compInput.readOnly = true;
-      compInput.style.opacity = '0.85';
-      compInput.style.background = 'var(--bg-hover)';
-    } else {
-      compInput.value = '';
-      compInput.readOnly = false;
-      compInput.style.opacity = '1';
-      compInput.style.background = '';
-    }
+    compInput.value = '';
+    compInput.placeholder = '';
+    compInput.readOnly = false;
+    compInput.style.opacity = '1';
+    compInput.style.background = '';
   }
 
   document.getElementById('addEmployeeModal').classList.add('show');
@@ -3113,5 +3107,27 @@ async function loadAdminBalances() {
   } catch (err) {
     console.error('loadAdminBalances error:', err);
     tbody.innerHTML = `<tr><td colspan="5" class="table-empty text-red">Gagal memuat saldo mitra: ${escapeHtml(err.message)}</td></tr>`;
+  }
+}
+
+
+async function handleClearDepositLogs() {
+  if (!currentAuth || !currentAuth.companyCode) {
+    showToast('Sesi perusahaan tidak ditemukan.', 'error');
+    return;
+  }
+  const ok = window.confirm('Bersihkan semua riwayat mutasi saldo deposit EWA perusahaan ini?\n(Saldo deposit saat ini tidak akan berubah.)');
+  if (!ok) return;
+
+  try {
+    const { data, error } = await supabaseClient.rpc('clear_company_deposit_logs', {
+      p_company_code: currentAuth.companyCode
+    });
+    if (error) throw error;
+    showToast(`Riwayat mutasi berhasil dibersihkan (${data?.deleted ?? 0} catatan dihapus).`, 'success');
+    await loadHrDisbursement();
+  } catch (err) {
+    console.error('handleClearDepositLogs error:', err);
+    showToast('Gagal membersihkan riwayat: ' + (err.message || err), 'error');
   }
 }

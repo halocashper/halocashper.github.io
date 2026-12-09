@@ -474,46 +474,6 @@
                 </table>
               </div>
             </div>
-
-            <!-- Role Distribution Summary (Display Acuan Saja) -->
-            <div class="panel-card flex-1">
-              <div class="panel-header">
-                <div>
-                  <div class="panel-title-group">
-                    <span class="material-symbols-rounded text-purple">work</span>
-                    <h3 class="panel-title">Display Acuan Standar Gaji</h3>
-                  </div>
-                  <p style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
-                    *Display acuan saja. Limit EWA riil dihitung otomatis per individu.
-                  </p>
-                </div>
-              </div>
-              <div class="role-list">
-                <div class="role-item">
-                  <div class="role-item-header">
-                    <span class="role-name">Staff Operasional / Kurir</span>
-                    <span class="role-salary">Rp4.000.000</span>
-                  </div>
-                  <span class="role-limit">Standar Acuan Posisi</span>
-                </div>
-
-                <div class="role-item">
-                  <div class="role-item-header">
-                    <span class="role-name">Supervisor / Admin</span>
-                    <span class="role-salary">Rp7.000.000</span>
-                  </div>
-                  <span class="role-limit">Standar Acuan Posisi</span>
-                </div>
-
-                <div class="role-item">
-                  <div class="role-item-header">
-                    <span class="role-name">Manager</span>
-                    <span class="role-salary">Rp12.000.000</span>
-                  </div>
-                  <span class="role-limit">Standar Acuan Posisi</span>
-                </div>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1037,16 +997,16 @@
                 <button type="button" class="btn btn-secondary btn-sm" onclick="setHrTopupAmount(10000000)">Rp 10.000.000</button>
                 <button type="button" class="btn btn-secondary btn-sm" onclick="setHrTopupAmount(25000000)">Rp 25.000.000</button>
               </div>
-              <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end;">
-                <div class="form-group" style="flex:1; min-width:220px; margin-bottom:0;">
-                  <label>Nominal Top-Up Saldo EWA (Rp) <span class="required">*</span></label>
-                  <input type="number" id="hrXenditTopupAmount" min="10000" step="10000" placeholder="Contoh: 5000000" required>
-                  <small class="hint">Setelah pembayaran selesai melalui VA atau QRIS, saldo deposit perusahaan otomatis bertambah.</small>
+              <div class="form-group" style="margin-bottom:0;">
+                <label>Nominal Top-Up Saldo EWA (Rp) <span class="required">*</span></label>
+                <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+                  <input type="number" id="hrXenditTopupAmount" min="10000" step="10000" placeholder="Contoh: 5000000" required style="flex:1; min-width:220px;">
+                  <button type="submit" class="btn btn-primary" id="btnHrXenditTopup" style="height:44px; flex-shrink:0;">
+                    <span class="material-symbols-rounded" style="font-size:18px;">payments</span>
+                    <span>Bayar Sekarang</span>
+                  </button>
                 </div>
-                <button type="submit" class="btn btn-primary" id="btnHrXenditTopup" style="height:42px;">
-                  <span class="material-symbols-rounded" style="font-size:18px;">payments</span>
-                  <span>Bayar Sekarang</span>
-                </button>
+                <small class="hint">Setelah pembayaran selesai melalui VA atau QRIS, saldo deposit perusahaan otomatis bertambah.</small>
               </div>
             </form>
           </div>
@@ -1056,6 +1016,12 @@
               <div class="panel-title-group">
                 <span class="material-symbols-rounded text-purple">receipt_long</span>
                 <h3 class="panel-title">Riwayat Mutasi Saldo Deposit EWA</h3>
+              </div>
+              <div class="toolbar-actions">
+                <button class="btn btn-danger btn-sm" onclick="handleClearDepositLogs()" title="Hapus seluruh catatan riwayat mutasi (saldo tidak berubah)">
+                  <span class="material-symbols-rounded" style="font-size:16px;">delete_sweep</span>
+                  <span>Bersihkan Riwayat</span>
+                </button>
               </div>
             </div>
             <div class="table-responsive">
@@ -1105,13 +1071,11 @@
             <div class="form-group">
               <label>Email <span class="required">*</span></label>
               <input type="email" id="addEmail" required>
-              <small class="hint">Digunakan karyawan saat login di aplikasi.</small>
             </div>
 
             <div class="form-group">
               <label>Kata Sandi Awal <span class="required">*</span></label>
               <input type="text" id="addPassword" value="cashper123" required minlength="6">
-              <small class="hint">Sandi pertama untuk masuk APK.</small>
             </div>
 
             <div class="form-group">
@@ -1131,7 +1095,6 @@
             <div class="form-group">
               <label>Bank Pencairan <span class="required">*</span></label>
               <input type="text" id="addBank" value="BRI" readonly style="opacity: 0.85; background: var(--bg-hover); cursor: not-allowed; font-weight: 600;">
-              <small class="hint">Bank payroll otomatis BRI.</small>
             </div>
 
             <div class="form-group full-width">
@@ -1206,7 +1169,6 @@
             <div class="form-group">
               <label>Bank Pencairan <span class="required">*</span></label>
               <input type="text" id="editBank" value="BRI" readonly style="opacity: 0.85; background: var(--bg-hover); cursor: not-allowed; font-weight: 600;">
-              <small class="hint">Bank payroll otomatis BRI.</small>
             </div>
 
             <div class="form-group full-width">
@@ -1441,22 +1403,18 @@
       </div>
       <form id="loginHrForm" onsubmit="handleLoginHr(event)">
         <div class="modal-body">
-          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;">
-            Masuk ke dashboard khusus perusahaan Anda untuk mengelola karyawan, memantau penarikan EWA, dan laporan payroll.
-          </p>
           <div class="form-grid">
             <div class="form-group full-width">
               <label>ID Perusahaan <span class="required">*</span></label>
-              <input type="text" id="loginHrCompanyCode" placeholder="Contoh: C-191026" required style="text-transform: uppercase;">
-              <small class="hint">ID unik perusahaan yang diberikan oleh Admin Cashper (Contoh: C-191026).</small>
+              <input type="text" id="loginHrCompanyCode" required style="text-transform: uppercase;">
             </div>
             <div class="form-group full-width">
               <label>Email HR <span class="required">*</span></label>
-              <input type="email" id="loginHrEmail" placeholder="hr@perusahaan.com" required>
+              <input type="email" id="loginHrEmail" required>
             </div>
             <div class="form-group full-width">
               <label>Kata Sandi <span class="required">*</span></label>
-              <input type="password" id="loginHrPassword" placeholder="••••••••" required>
+              <input type="password" id="loginHrPassword" required>
             </div>
           </div>
           <div id="loginHrError" style="display:none; margin-top:14px; padding:10px 14px; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); border-radius:var(--radius-md); color:#fca5a5; font-size:0.84rem;"></div>
@@ -1486,17 +1444,14 @@
       </div>
       <form id="loginAdminForm" onsubmit="handleLoginAdmin(event)">
         <div class="modal-body">
-          <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;">
-            Akses moderasi pusat untuk mengelola seluruh perusahaan rekanan, moderasi karyawan lintas perusahaan, dan video edukasi.
-          </p>
           <div class="form-grid">
             <div class="form-group full-width">
               <label>Email Admin Cashper <span class="required">*</span></label>
-              <input type="email" id="loginAdminEmail" placeholder="admin@cashper.id" required>
+              <input type="email" id="loginAdminEmail" required>
             </div>
             <div class="form-group full-width">
               <label>Kata Sandi <span class="required">*</span></label>
-              <input type="password" id="loginAdminPassword" placeholder="••••••••" required>
+              <input type="password" id="loginAdminPassword" required>
             </div>
           </div>
           <div id="loginAdminError" style="display:none; margin-top:14px; padding:10px 14px; background:rgba(239,68,68,0.15); border:1px solid rgba(239,68,68,0.3); border-radius:var(--radius-md); color:#fca5a5; font-size:0.84rem;"></div>
@@ -1702,6 +1657,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=20261209c"></script>
+  <script src="app.js?v=20261209d"></script>
 </body>
 </html>
