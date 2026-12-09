@@ -2192,13 +2192,13 @@ async function handleLoginHr(e) {
   errDiv.style.display = 'none';
 
   try {
-    // 1. Cek perusahaan di tabel companies
+    // 1. Validasi ketat: ID Perusahaan HARUS terdaftar di tabel companies
     let companyRecord = null;
     try {
       const { data: compData, error: compErr } = await supabaseClient
         .from('companies')
         .select('*')
-        .eq('company_code', companyCode)
+        .ilike('company_code', companyCode)
         .maybeSingle();
 
       if (!compErr && compData) {
@@ -2206,36 +2206,35 @@ async function handleLoginHr(e) {
       }
     } catch (_) {}
 
-    // Fallback jika belum ada di tabel atau default Cashper
     if (!companyRecord) {
-      if (companyCode === 'CASHPER') {
-        companyRecord = { company_code: 'CASHPER', name: 'Cashper Indonesia', is_active: true };
-      } else {
-        // Cek apakah ada karyawan dengan company ini
-        const { data: empWithComp } = await supabaseClient
-          .from('employees')
-          .select('company')
-          .ilike('company', companyCode)
-          .limit(1);
-
-        if (empWithComp && empWithComp.length > 0) {
-          companyRecord = { company_code: companyCode, name: empWithComp[0].company || companyCode, is_active: true };
-        } else {
-          companyRecord = { company_code: companyCode, name: companyCode, is_active: true };
+      try {
+        const { data: rpcComps } = await supabaseClient.rpc('admin_get_companies');
+        if (Array.isArray(rpcComps)) {
+          companyRecord = rpcComps.find(c => (c.company_code || '').trim().toUpperCase() === companyCode) || null;
         }
-      }
+      } catch (_) {}
     }
 
-    if (companyRecord && companyRecord.is_active === false) {
+    if (!companyRecord) {
+      throw new Error(`ID Perusahaan "${companyCode}" tidak terdaftar di sistem Cashper.`);
+    }
+
+    if (companyRecord.is_active === false) {
       throw new Error(`Perusahaan ${companyRecord.name} sedang dinonaktifkan oleh Cashper.`);
     }
 
-    // 2. Simpan Sesi HR
+    // 2. Validasi ketat: Email HR HARUS cocok dengan pic_email perusahaan tersebut
+    const registeredHrEmail = (companyRecord.pic_email || '').trim().toLowerCase();
+    if (!registeredHrEmail || email !== registeredHrEmail) {
+      throw new Error(`Email HR "${email}" tidak terdaftar untuk perusahaan ${companyRecord.name} (${companyRecord.company_code}).`);
+    }
+
+    // 3. Simpan Sesi HR
     currentAuth = {
       role: 'hr',
-      companyCode: companyCode,
+      companyCode: (companyRecord.company_code || companyCode).trim().toUpperCase(),
       companyName: companyRecord.name,
-      email: email
+      email: registeredHrEmail
     };
 
     localStorage.setItem('cashper_admin_auth', JSON.stringify(currentAuth));
